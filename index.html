@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 圈黑话速查手册 · 新人通行词典</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--wash:#edf2f4;--paper:#fcfdfe;--ink:#39434c;--muted:#7a8792;--line:#dfe6ea;
+--accent:#6e8fa6;--deep:#4f7392;--soft:#e7eef2;--flash:#d8e5ee;
+--shadow:0 1px 2px rgba(58,91,116,.06),0 12px 32px rgba(58,91,116,.10);
+--glass:rgba(252,253,254,.72);--glass-line:rgba(255,255,255,.65);
+--shadow-lg:0 2px 6px rgba(58,91,116,.08),0 20px 48px rgba(58,91,116,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;
+background:
+ radial-gradient(1100px 560px at 88% -60px, rgba(158,182,198,.26), transparent 62%),
+ radial-gradient(900px 520px at -90px 24%, rgba(178,196,208,.22), transparent 58%),
+ radial-gradient(760px 520px at 52% 112%, rgba(190,205,215,.16), transparent 62%),
+ var(--wash);
+ background-attachment:fixed}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 90px}
+header{padding:54px 0 30px}
+.kicker{font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--deep);font-weight:700}
+h1{font-size:42px;line-height:1.16;margin:14px 0 10px;letter-spacing:-.025em;font-weight:800}
+.sub{color:var(--muted);font-size:15px;max-width:720px;margin:0}
+.sub strong{color:var(--ink)}
+.quote{font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;color:#8ea6b6;font-size:12.5px;margin:16px 0 0;letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--muted)}
+.pill b{color:var(--ink);font-weight:600}
+.searchwrap{position:relative;margin:26px 0 6px;z-index:20}
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border:1.5px solid #cdd8df;border-radius:16px;padding:7px 10px 7px 18px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-line);transition:border-color .15s, box-shadow .15s}
+.searchbar:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(110,143,166,.16),var(--shadow)}
+.sicon{font-size:22px;color:var(--accent);line-height:1}
+#q{flex:1;border:0;outline:0;font-size:16px;padding:10px 0;color:var(--ink);background:transparent;min-width:0;font-family:inherit}
+#q::placeholder{color:#a4aeb6}
+#clear{border:0;background:#edf1f3;color:#6d7880;border-radius:9px;width:30px;height:30px;font-size:19px;cursor:pointer;display:none;line-height:1}
+#clear:hover{background:var(--soft)}
+.scount{font-size:12px;color:var(--muted);white-space:nowrap;padding-right:6px}
+.results{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg),inset 0 1px 0 var(--glass-line);max-height:430px;overflow-y:auto;z-index:30}
+.ritem{display:flex;align-items:baseline;gap:12px;padding:12px 18px;border-bottom:1px solid #eef2f4;cursor:pointer}
+.ritem:last-child{border-bottom:0}
+.ritem:hover,.ritem.sel{background:var(--soft)}
+.rab{font-weight:600;color:var(--ink);min-width:120px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfu{color:var(--muted);font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcat{font-size:11px;color:var(--deep);background:var(--soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.none{padding:18px;color:var(--muted);font-size:13px;text-align:center}
+.shint{font-size:11.5px;color:var(--muted);margin-top:9px}
+kbd{display:inline-block;background:var(--paper);border:1px solid #d3dde2;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 11.5px/1.6 -apple-system,sans-serif;color:var(--deep);margin:0 1px}
+mark{background:#dcebf3;color:inherit;border-radius:2px;padding:0 1px}
+h2{font-size:21px;margin:46px 0 6px;letter-spacing:-.012em;font-weight:700}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.box{background:var(--glass);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-line);transition:box-shadow .2s,transform .2s}
+.box:hover{box-shadow:var(--shadow-lg),inset 0 1px 0 var(--glass-line);transform:translateY(-2px)}
+.box h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.box ul{margin:0;padding-left:19px;font-size:13.5px;color:#4a555e}
+.box li{margin-bottom:9px}.box li b{color:var(--ink)}
+table.comparison{background:var(--glass);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-line);overflow:hidden}
+details.grp{margin-top:18px;background:var(--glass);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-line);overflow:hidden}
+details.grp>summary{cursor:pointer;padding:15px 20px;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px;user-select:none;letter-spacing:-.005em}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.cnt{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
+.arrow{color:var(--muted);font-size:12px;transition:transform .15s;display:inline-block}
+details[open] .arrow{transform:rotate(90deg)}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:10px 16px;background:#f2f6f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+td{padding:11px 16px;border-bottom:1px solid #eef2f4;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f4f8fa}
+tr.hit td{background:var(--flash)!important;animation:flash 1s ease 2}
+@keyframes flash{0%,100%{background:var(--flash)}50%{background:#c7dbe8}}
+.abbr{font-weight:600;white-space:nowrap;font-size:13.5px}
+.full{color:var(--muted);font-size:12.5px;display:block;margin-top:1px;word-break:break-word}
+.desc{color:#4a555e}
+.foot{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media(max-width:720px){h1{font-size:30px}.two{grid-template-columns:1fr}table{font-size:12.5px}td,th{padding:9px 11px}.rab{min-width:90px;max-width:110px}.rcat{display:none}}
+@media print{body{background:#fff}.wrap{max-width:none}.searchwrap{display:none}details.grp{break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="kicker">Field Guide · AI 圈通行词典</div>
+<h1>AI 圈黑话速查手册</h1>
+<p class="sub">写给刚踏进 <strong>AI 圈</strong> 的朋友：满屏缩写不用慌。从模型概念、工具平台、社区网站到渠道江湖，按八个场景拆开，<strong>缩写加粗，人话解释在后</strong>。查不到的词，多半是某个社区自己造的。</p>
+<p class="quote">// 黑话不是高墙，是地图</p>
+<div class="meta">
+<span class="pill">词条 <b>302</b></span>
+<span class="pill">场景 <b>8 类</b></span>
+<span class="pill">版本 <b>词级精确搜索</b></span>
+</div>
+</header>
+
+<div class="searchwrap">
+<div class="searchbar"><span class="sicon">⌕</span><input id="q" type="text" placeholder="输入缩写或关键词，例如 {{char}} / first_mes / DC / 抱抱脸 …" autocomplete="off" spellcheck="false"><button id="clear" title="清空">×</button><span class="scount" id="scount"></span></div>
+<div class="results" id="results"></div>
+<div class="shint">输入即查 · <kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 跳转到词条 · <kbd>Esc</kbd> 关闭</div>
+</div>
+
+<h2>⓪ 三十秒扫盲 <span style="font-size:12px;color:var(--muted);font-weight:400">新人最先撞见的 12 个</span></h2>
+<p class="lead">这几个不懂，群里基本插不上话。剩下的慢慢查。</p>
+<div class="two">
+<div class="box"><ul>
+<li><b>LLM</b> — 大模型，聊天的引擎</li>
+<li><b>Token</b> — 模型读写和计费的单位</li>
+<li><b>Prompt</b> — 你塞给模型的指令</li>
+<li><b>RP</b> — RolePlay，角色扮演</li>
+<li><b>卡</b> — 角色卡，人设文件</li>
+<li><b>预设</b> — 调教回复风格的配置包</li>
+</ul></div>
+<div class="box"><ul>
+<li><b>{{char}} / {{user}}</b> — 角色/用户名宏</li>
+<li><b>世界书</b> — 按关键词投递的设定库</li>
+<li><b>酒馆 / ST</b> — SillyTavern 前端</li>
+<li><b>API Key</b> — 调用凭证，别泄露</li>
+<li><b>HF / 抱抱脸</b> — 开源模型大仓库</li>
+<li><b>CF</b> — Cloudflare，建站圈的瑞士军刀</li>
+</ul></div>
+</div>
+
+<h2>① 最容易搞混的几组 <span style="font-size:12px;color:var(--muted);font-weight:400">新手陷阱区</span></h2>
+<p class="lead">这些词看着像双胞胎，用错了差别很大。</p>
+<table class="comparison"><thead><tr><th style="width:24%">概念</th><th style="width:31%">它是什么</th><th>别和谁搞混</th></tr></thead><tbody>
+<tr><td class="abbr">RAG vs 微调</td><td>开卷考：临时把资料递到模型眼前。</td><td>微调是背进脑子里，改参数。前者便宜可改，后者贵且固化。</td></tr>
+<tr><td class="abbr">世界书 vs 记忆</td><td>作者手写的设定库，按关键词投递。</td><td>记忆是聊天中沉淀的信息。前者可控，后者容易记错。</td></tr>
+<tr><td class="abbr">{{random}} vs {{pick}}</td><td>random 每次重新随机，回复中途都会变。</td><td>pick 抽一次后整场固定。「今天下雨」用 pick 才不出戏。</td></tr>
+<tr><td class="abbr">Reroll vs Swipe vs 分支</td><td>Reroll 覆盖旧回复；Swipe 保留多个候选。</td><td>分支是从某句话另开一条剧情线，旧线原封不动。</td></tr>
+<tr><td class="abbr">Skill vs MCP</td><td>Skill 教「怎么做」，是知识包。</td><td>MCP 给「能力」，连工具和实时数据。互补，不是替代。</td></tr>
+<tr><td class="abbr">Git vs GitHub</td><td>Git 是本地版本控制工具。</td><td>GitHub 是云端托管协作平台。Git 是工具，GitHub 是平台。</td></tr>
+<tr><td class="abbr">CF（建站圈）vs CF（游戏圈）</td><td>AI/建站圈的 CF = Cloudflare：CDN、域名、防护。</td><td>游戏圈的 CF = 《穿越火线》。同一个缩写，看语境。</td></tr>
+<tr><td class="abbr">C 站的两种指法</td><td>多数语境 = Civitai（AI 绘画模型站）。</td><td>酒馆语境偶尔指 Chub（角色卡站）。看聊天对象是谁。</td></tr>
+<tr><td class="abbr">幻觉 vs 失忆</td><td>幻觉是编出不存在的细节。</td><td>失忆是旧信息没进窗口。一个在瞎编，一个在漏读。</td></tr>
+<tr><td class="abbr">满血 vs 降智</td><td>满血=完整能力的原版模型。</td><td>降智=偷偷用弱模型顶替或加限制。渠道圈的核心坑。</td></tr>
+</tbody></table>
+
+<h2>② 词条总表 <span style="font-size:12px;color:var(--muted);font-weight:400">用上方搜索框直接跳转</span></h2>
+
+<details class="grp" open><summary data-cat="一、大模型基础"><span class="arrow">▶</span><span class="dot" style="background:#9fb6c6"></span>一、大模型基础<span class="cnt">56 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t1"><td class="abbr">AI</td><td><span class="full">Artificial Intelligence</span></td><td class="desc">人工智能。最大的那把伞，下面装着机器学习等一堆东西。</td></tr>
+<tr data-term id="t2"><td class="abbr">AGI</td><td><span class="full">Artificial General Intelligence</span></td><td class="desc">通用人工智能。能像人一样举一反三的假想形态，目前还没到。</td></tr>
+<tr data-term id="t3"><td class="abbr">ASI</td><td><span class="full">Artificial Super Intelligence</span></td><td class="desc">超级人工智能。比人类整体还聪明的设想，目前属于科幻区。</td></tr>
+<tr data-term id="t4"><td class="abbr">ML / DL</td><td><span class="full">Machine Learning / Deep Learning</span></td><td class="desc">机器学习 / 深度学习。模型训练的两层套娃概念。</td></tr>
+<tr data-term id="t5"><td class="abbr">NLP / CV</td><td><span class="full">Natural Language Processing / Computer Vision</span></td><td class="desc">自然语言处理 / 计算机视觉。文本方向和图像方向。</td></tr>
+<tr data-term id="t6"><td class="abbr">LLM</td><td><span class="full">Large Language Model</span></td><td class="desc">大语言模型。读文字、生文字的引擎，本圈主角。</td></tr>
+<tr data-term id="t7"><td class="abbr">VLM / MLLM</td><td><span class="full">Vision-Language Model / Multimodal LLM</span></td><td class="desc">视觉语言模型 / 多模态大模型。能同时看图与读字。</td></tr>
+<tr data-term id="t8"><td class="abbr">Transformer</td><td><span class="full">Transformer</span></td><td class="desc">当前主流模型架构。理解成「注意力机制搭起来的骨架」。</td></tr>
+<tr data-term id="t9"><td class="abbr">Attention</td><td><span class="full">Attention Mechanism</span></td><td class="desc">注意力。模型判断「该看前文哪几个词」的机制。</td></tr>
+<tr data-term id="t10"><td class="abbr">Token</td><td><span class="full">Token</span></td><td class="desc">词元。模型读写和计费的最小单位，中文常一字到数字 token 不等。</td></tr>
+<tr data-term id="t11"><td class="abbr">BPE</td><td><span class="full">Byte Pair Encoding</span></td><td class="desc">一种常见的分词算法，决定文本怎么切成 token。</td></tr>
+<tr data-term id="t12"><td class="abbr">Embedding</td><td><span class="full">Embedding</span></td><td class="desc">把文字变成一串数字（向量），语义相近的数字也相近。</td></tr>
+<tr data-term id="t13"><td class="abbr">Vector DB</td><td><span class="full">Vector Database</span></td><td class="desc">向量数据库。按语义相似度找资料，RAG 的常用仓库。</td></tr>
+<tr data-term id="t14"><td class="abbr">Prompt</td><td><span class="full">Prompt</span></td><td class="desc">提示词。你给模型的全部输入指令，不只是一句话。</td></tr>
+<tr data-term id="t15"><td class="abbr">System Prompt</td><td><span class="full">System Prompt</span></td><td class="desc">系统提示词。藏在后台的常驻规则，优先级高于普通对话。</td></tr>
+<tr data-term id="t16"><td class="abbr">Zero-shot / Few-shot</td><td><span class="full">零样本 / 少样本</span></td><td class="desc">不给例子直接做 / 先给几个例子再让它照着来。</td></tr>
+<tr data-term id="t17"><td class="abbr">CoT</td><td><span class="full">Chain of Thought</span></td><td class="desc">思维链。让模型一步步推理再给答案，常用于复杂题。</td></tr>
+<tr data-term id="t18"><td class="abbr">ToT</td><td><span class="full">Tree of Thoughts</span></td><td class="desc">思维树。同时展开多条推理路径再择优。</td></tr>
+<tr data-term id="t19"><td class="abbr">ReAct</td><td><span class="full">Reasoning + Acting</span></td><td class="desc">推理加行动。模型边想边调工具，Agent 的常见套路。</td></tr>
+<tr data-term id="t20"><td class="abbr">Pre-training</td><td><span class="full">Pre-training</span></td><td class="desc">预训练。用海量文本打底座，学的是语言规律。</td></tr>
+<tr data-term id="t21"><td class="abbr">Fine-tuning</td><td><span class="full">Fine-tuning</span></td><td class="desc">微调。在预训练模型上用小数据定向调教，改的是参数。</td></tr>
+<tr data-term id="t22"><td class="abbr">SFT</td><td><span class="full">Supervised Fine-Tuning</span></td><td class="desc">监督微调。用「问题—标准答案」对教模型照着回答。</td></tr>
+<tr data-term id="t23"><td class="abbr">RL</td><td><span class="full">Reinforcement Learning</span></td><td class="desc">强化学习。用奖励信号训练，像训狗但数学更多。</td></tr>
+<tr data-term id="t24"><td class="abbr">RLHF</td><td><span class="full">RLHF</span></td><td class="desc">人类反馈强化学习。让人打分来对齐人类偏好。</td></tr>
+<tr data-term id="t25"><td class="abbr">DPO</td><td><span class="full">Direct Preference Optimization</span></td><td class="desc">直接偏好优化。RLHF 的轻量替代，直接学「更喜欢哪个答案」。</td></tr>
+<tr data-term id="t26"><td class="abbr">RAG</td><td><span class="full">Retrieval-Augmented Generation</span></td><td class="desc">检索增强生成。先查资料再回答，减少瞎编、可更新知识。</td></tr>
+<tr data-term id="t27"><td class="abbr">Agent</td><td><span class="full">Agent</span></td><td class="desc">智能体。能自己拆解任务、调工具、决定下一步。</td></tr>
+<tr data-term id="t28"><td class="abbr">MCP</td><td><span class="full">Model Context Protocol</span></td><td class="desc">模型上下文协议。让模型和外部工具/数据源按统一规矩握手。</td></tr>
+<tr data-term id="t29"><td class="abbr">Function Calling</td><td><span class="full">Function / Tool Calling</span></td><td class="desc">工具调用。模型输出结构化请求，让程序去执行实际动作。</td></tr>
+<tr data-term id="t30"><td class="abbr">Inference</td><td><span class="full">Inference</span></td><td class="desc">推理。模型训练好后真正「回答问题」的阶段。</td></tr>
+<tr data-term id="t31"><td class="abbr">Checkpoint</td><td><span class="full">Checkpoint</span></td><td class="desc">检查点。训练中途存下的模型快照，可继续训练或直接用。</td></tr>
+<tr data-term id="t32"><td class="abbr">Parameter</td><td><span class="full">Parameter</span></td><td class="desc">参数。模型学到的数值权重，7B 就是约 70 亿个。</td></tr>
+<tr data-term id="t33"><td class="abbr">MoE</td><td><span class="full">Mixture of Experts</span></td><td class="desc">混合专家。每次只唤醒部分参数，大而省算力。</td></tr>
+<tr data-term id="t34"><td class="abbr">Distillation</td><td><span class="full">Knowledge Distillation</span></td><td class="desc">蒸馏。让小模型学大模型的行为，便宜地继承能力。</td></tr>
+<tr data-term id="t35"><td class="abbr">Synthetic Data</td><td><span class="full">Synthetic Data</span></td><td class="desc">合成数据。用模型生成的数据再训练模型。</td></tr>
+<tr data-term id="t36"><td class="abbr">Quantization</td><td><span class="full">Quantization</span></td><td class="desc">量化。把参数精度压低以省显存，可能略损效果。</td></tr>
+<tr data-term id="t37"><td class="abbr">GGUF</td><td><span class="full">GGUF</span></td><td class="desc">本地运行常见模型文件格式，llama.cpp / LM Studio 常用。</td></tr>
+<tr data-term id="t38"><td class="abbr">vLLM</td><td><span class="full">vLLM</span></td><td class="desc">高吞吐推理服务框架，自建 API 时常见。</td></tr>
+<tr data-term id="t39"><td class="abbr">Ollama</td><td><span class="full">Ollama</span></td><td class="desc">在本机一键跑开源模型的工具，新手友好。</td></tr>
+<tr data-term id="t40"><td class="abbr">Benchmark</td><td><span class="full">Benchmark</span></td><td class="desc">基准测试。用固定题目给模型打分排座次。</td></tr>
+<tr data-term id="t41"><td class="abbr">SOTA</td><td><span class="full">State Of The Art</span></td><td class="desc">当前最强水平。论文里「刷新 SOTA」就是破纪录。</td></tr>
+<tr data-term id="t42"><td class="abbr">MMLU / HumanEval</td><td><span class="full">Massive Multitask Language Understanding / HumanEval</span></td><td class="desc">两个知名综合 benchmark，一个考知识一个考写代码。</td></tr>
+<tr data-term id="t43"><td class="abbr">Hallucination</td><td><span class="full">Hallucination</span></td><td class="desc">幻觉。一本正经地编出不存在的细节。</td></tr>
+<tr data-term id="t44"><td class="abbr">Alignment</td><td><span class="full">Alignment</span></td><td class="desc">对齐。让模型行为符合人的意图与安全规范。</td></tr>
+<tr data-term id="t45"><td class="abbr">Guardrail</td><td><span class="full">Guardrail</span></td><td class="desc">护栏。拦截有害或越界内容的规则层。</td></tr>
+<tr data-term id="t46"><td class="abbr">Jailbreak</td><td><span class="full">Jailbreak</span></td><td class="desc">越狱。用提示词绕开安全限制；多数平台政策不支持。</td></tr>
+<tr data-term id="t47"><td class="abbr">Prompt Injection</td><td><span class="full">Prompt Injection</span></td><td class="desc">提示词注入。外部内容夹带私货，诱导模型违背原指令。</td></tr>
+<tr data-term id="t48"><td class="abbr">Reasoning Model</td><td><span class="full">Reasoning Model</span></td><td class="desc">推理模型。回答前先输出一段思考过程，通常更慢更贵。</td></tr>
+<tr data-term id="t49"><td class="abbr">Thinking Budget</td><td><span class="full">思考预算 / Reasoning Budget</span></td><td class="desc">推理模型内部的思考 token 额度，按输出计费，设置上限时要算进去。</td></tr>
+<tr data-term id="t50"><td class="abbr">Test-time Compute</td><td><span class="full">Test-time Compute</span></td><td class="desc">推理时多花算力（多想几轮）换更好答案。</td></tr>
+<tr data-term id="t51"><td class="abbr">Scaling Law</td><td><span class="full">Scaling Law</span></td><td class="desc">缩放定律。模型变大、数据变多，能力按规律增长。</td></tr>
+<tr data-term id="t52"><td class="abbr">Emergence</td><td><span class="full">Emergence</span></td><td class="desc">涌现。规模上去后突然冒出小模型没有的能力。</td></tr>
+<tr data-term id="t53"><td class="abbr">Overfitting</td><td><span class="full">Overfitting</span></td><td class="desc">过拟合。死记训练样本，遇到新题就废。</td></tr>
+<tr data-term id="t54"><td class="abbr">Epoch / Batch / LR</td><td><span class="full">Epoch / Batch Size / Learning Rate</span></td><td class="desc">训练轮次 / 每批样本量 / 学习率。调参三件套。</td></tr>
+<tr data-term id="t55"><td class="abbr">Loss</td><td><span class="full">Loss</span></td><td class="desc">损失值。模型答得有多离谱的数字，越低越好。</td></tr>
+<tr data-term id="t56"><td class="abbr">Baseline / Ablation</td><td><span class="full">Baseline / Ablation</span></td><td class="desc">基线 / 消融实验。对照组，用来证明某改动真有用。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="二、角色扮演 / 酒馆圈"><span class="arrow">▶</span><span class="dot" style="background:#8ba5b9"></span>二、角色扮演 / 酒馆圈<span class="cnt">80 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t57"><td class="abbr">RP</td><td><span class="full">RolePlay</span></td><td class="desc">角色扮演。本圈的地基。</td></tr>
+<tr data-term id="t58"><td class="abbr">IC</td><td><span class="full">In Character</span></td><td class="desc">戏中。角色以本人身份说话行动。</td></tr>
+<tr data-term id="t59"><td class="abbr">OOC</td><td><span class="full">Out Of Character</span></td><td class="desc">戏外。跳出剧情对作者/同伴下指令，常用括号标注。</td></tr>
+<tr data-term id="t60"><td class="abbr">Character Card</td><td><span class="full">角色卡</span></td><td class="desc">一个角色的完整设定文件：人设、开场白、示例对话等。</td></tr>
+<tr data-term id="t61"><td class="abbr">chara_card_v3</td><td><span class="full">Character Card v3</span></td><td class="desc">角色卡第三代社区规范，支持资产、群聊开场白、世界书装饰器等，向下兼容 v2。</td></tr>
+<tr data-term id="t62"><td class="abbr">.charx</td><td><span class="full">.charx</span></td><td class="desc">v3 定义的打包容器：卡片 JSON 加立绘、音频等资产，打成一个文件分发。</td></tr>
+<tr data-term id="t63"><td class="abbr">first_mes</td><td><span class="full">开场白</span></td><td class="desc">First Message：角色开口的第一句话。像电影开场，定调初始场景和说话风格。</td></tr>
+<tr data-term id="t64"><td class="abbr">Alt Greetings</td><td><span class="full">Alternate Greetings</span></td><td class="desc">备选开场白。一张卡多个起始场景，开聊时可切换。</td></tr>
+<tr data-term id="t65"><td class="abbr">Persona</td><td><span class="full">Persona</span></td><td class="desc">用户人设。「你」的名字身份外貌，和角色卡相对。</td></tr>
+<tr data-term id="t66"><td class="abbr">World Info / WI</td><td><span class="full">World Info / Lorebook</span></td><td class="desc">世界书。带关键词的设定库，命中即自动注入提示词，不是模型记忆。</td></tr>
+<tr data-term id="t67"><td class="abbr">Lorebook</td><td><span class="full">Lorebook</span></td><td class="desc">世界书的英文常用叫法，和 World Info 基本同义。</td></tr>
+<tr data-term id="t68"><td class="abbr">Constant Entry</td><td><span class="full">常驻条目</span></td><td class="desc">世界书里不做关键词匹配、每轮都注入的条目，适合世界观根基，但每轮都花钱。</td></tr>
+<tr data-term id="t69"><td class="abbr">Scan Depth</td><td><span class="full">扫描深度</span></td><td class="desc">世界书匹配关键词时回看多少轮对话。设太小，老设定就「时灵时不灵」。</td></tr>
+<tr data-term id="t70"><td class="abbr">Recursion</td><td><span class="full">递归激活</span></td><td class="desc">世界书条目里的关键词又触发别的条目，形成设定连锁。</td></tr>
+<tr data-term id="t71"><td class="abbr">Token Budget</td><td><span class="full">token 预算</span></td><td class="desc">单轮允许世界书注入的上限。超了低优先级条目会被静默丢弃。</td></tr>
+<tr data-term id="t72"><td class="abbr">Decorators</td><td><span class="full">V3 Decorators</span></td><td class="desc">v3 世界书条目里以 @@ 开头的指令，如 @@activate，精细控制激活与注入位置。</td></tr>
+<tr data-term id="t73"><td class="abbr">Preset</td><td><span class="full">Preset</span></td><td class="desc">预设。提示词组织方式 + 采样参数打包成一套可切换配置。</td></tr>
+<tr data-term id="t74"><td class="abbr">Regex</td><td><span class="full">Regex Script</span></td><td class="desc">正则脚本。对聊天文本做查找替换，修口癖或做美化，可只影响显示。</td></tr>
+<tr data-term id="t75"><td class="abbr">QR</td><td><span class="full">Quick Reply</span></td><td class="desc">快捷回复。一键发送的预存指令按钮，常配合自动化脚本。</td></tr>
+<tr data-term id="t76"><td class="abbr">STscript</td><td><span class="full">SillyTavern Script</span></td><td class="desc">酒馆的斜杠命令脚本语言（/send、/setvar 等），用来编排自动化。</td></tr>
+<tr data-term id="t77"><td class="abbr">Macro</td><td><span class="full">宏</span></td><td class="desc">提示词占位符。{{char}} 展开为角色名，{{user}} 展开为用户名。</td></tr>
+<tr data-term id="t78"><td class="abbr">Swipe</td><td><span class="full">Swipe</span></td><td class="desc">同一轮保留多个候选回复，左右滑切换，旧的不会丢。</td></tr>
+<tr data-term id="t79"><td class="abbr">Reroll / Regen</td><td><span class="full">Reroll / Regenerate</span></td><td class="desc">重新生成。同一输入换一版回复，通常会覆盖旧回复。</td></tr>
+<tr data-term id="t80"><td class="abbr">Branch</td><td><span class="full">Branch</span></td><td class="desc">分支。从某句话另开剧情线，原线完整保留。</td></tr>
+<tr data-term id="t81"><td class="abbr">Continue</td><td><span class="full">续写</span></td><td class="desc">接着当前剧情往下生成，常见于读文或长篇连载。</td></tr>
+<tr data-term id="t82"><td class="abbr">Talkativeness</td><td><span class="full">Talkativeness</span></td><td class="desc">话痨值。角色卡字段，决定群聊里主动发言的倾向。</td></tr>
+<tr data-term id="t83"><td class="abbr">Group Chat</td><td><span class="full">Group Chat</span></td><td class="desc">群聊。多个角色同场，需要裁决「下一句谁说」。</td></tr>
+<tr data-term id="t84"><td class="abbr">ST</td><td><span class="full">SillyTavern</span></td><td class="desc">酒馆。最主流的开源角色扮演前端，自己不产字，要接模型 API。</td></tr>
+<tr data-term id="t85"><td class="abbr">Janny</td><td><span class="full">Janitor AI</span></td><td class="desc">社区常见简称，一个流行的角色扮演平台。</td></tr>
+<tr data-term id="t86"><td class="abbr">NAI</td><td><span class="full">NovelAI</span></td><td class="desc">以长篇写作/续写见长的平台。</td></tr>
+<tr data-term id="t87"><td class="abbr">AID</td><td><span class="full">AI Dungeon</span></td><td class="desc">早期的 AI 文字冒险/角色扮演平台。</td></tr>
+<tr data-term id="t88"><td class="abbr">Kobold</td><td><span class="full">KoboldCpp / KoboldAI</span></td><td class="desc">本地运行模型的角色扮演前端，老牌。</td></tr>
+<tr data-term id="t89"><td class="abbr">Ooba</td><td><span class="full">Oobabooga / Text Generation WebUI</span></td><td class="desc">本地模型推理的网页前端，常被简称 ooba。</td></tr>
+<tr data-term id="t90"><td class="abbr">Memory</td><td><span class="full">Long-term Memory</span></td><td class="desc">记忆。聊天中沉淀的长期信息，与手写世界书不同。</td></tr>
+<tr data-term id="t91"><td class="abbr">Summary</td><td><span class="full">摘要</span></td><td class="desc">把长历史压缩成短总结再塞回上下文，防止聊久了忘事。</td></tr>
+<tr data-term id="t92"><td class="abbr">Canon</td><td><span class="full">Canon</span></td><td class="desc">正典。原作里确实发生过的设定，与二创相对。</td></tr>
+<tr data-term id="t93"><td class="abbr">OC</td><td><span class="full">Original Character</span></td><td class="desc">原创角色。自己造的人物，非原作角色。</td></tr>
+<tr data-term id="t94"><td class="abbr">SI / Self-insert</td><td><span class="full">Self-insert</span></td><td class="desc">自我代入。把自己写进作品里。</td></tr>
+<tr data-term id="t95"><td class="abbr">CP / Shipping</td><td><span class="full">Couple / Shipping</span></td><td class="desc">配对。把两个角色凑一起，OTP 是最爱那一对。</td></tr>
+<tr data-term id="t96"><td class="abbr">语C</td><td><span class="full">语言Cosplay</span></td><td class="desc">用文字扮演角色，AI RP 的亲戚。</td></tr>
+<tr data-term id="t97"><td class="abbr">TRPG</td><td><span class="full">Tabletop Role-Playing Game</span></td><td class="desc">桌面角色扮演 / 跑团。DM/GM 主持，PC 玩家，NPC 配角。</td></tr>
+<tr data-term id="t98"><td class="abbr">DM / GM</td><td><span class="full">Dungeon Master / Game Master</span></td><td class="desc">跑团主持人。负责世界、规则和非玩家角色。</td></tr>
+<tr data-term id="t99"><td class="abbr">KP / PL</td><td><span class="full">Keeper / Player</span></td><td class="desc">COC 跑团里的主持人 / 玩家。</td></tr>
+<tr data-term id="t100"><td class="abbr">NSFW</td><td><span class="full">Not Safe For Work</span></td><td class="desc">不适合公开场合的内容。平台规则各异，注意边界。</td></tr>
+<tr data-term id="t101"><td class="abbr">SFW</td><td><span class="full">Safe For Work</span></td><td class="desc">适合公开场合的内容，与 NSFW 相对。</td></tr>
+<tr data-term id="t102"><td class="abbr">破限</td><td><span class="full">Jailbreak / 破限</span></td><td class="desc">绕开模型内容限制的黑话。政策风险自负，先看平台规则。</td></tr>
+<tr data-term id="t103"><td class="abbr">DAN</td><td><span class="full">Do Anything Now</span></td><td class="desc">早期著名的越狱提示词套路，现已大多失效。</td></tr>
+<tr data-term id="t104"><td class="abbr">代入感</td><td><span class="full">Immersion</span></td><td class="desc">读者/玩家感觉自己真的在故事里，不是旁观者。</td></tr>
+<tr data-term id="t105"><td class="abbr">崩人设 / OOC</td><td><span class="full">Out Of Character</span></td><td class="desc">角色言行偏离既定人设，群里常直接叫 OOC。</td></tr>
+<tr data-term id="t106"><td class="abbr">复读</td><td><span class="full">Repetition</span></td><td class="desc">模型车轱辘话来回说，通常和采样参数或上下文污染有关。</td></tr>
+<tr data-term id="t107"><td class="abbr">失忆</td><td><span class="full">Context Loss</span></td><td class="desc">旧信息没进窗口或被截断，导致角色「忘了」前文。</td></tr>
+<tr data-term id="t108"><td class="abbr">记忆污染</td><td><span class="full">Memory Pollution</span></td><td class="desc">错误信息被写进记忆或摘要，越滚越偏。</td></tr>
+<tr data-term id="t109"><td class="abbr">文风 / 文笔</td><td><span class="full">Style / Prose</span></td><td class="desc">文风是叙述腔调，文笔是写法功底。角色卡里通常要写清文风。</td></tr>
+<tr data-term id="t110"><td class="abbr">卡站 / 卡圈</td><td><span class="full">Card Repository</span></td><td class="desc">分享、下载角色卡的社区与站点。</td></tr>
+<tr data-term id="t111"><td class="abbr">搬家包</td><td><span class="full">Data Export Bundle</span></td><td class="desc">AI 伴侣数据的整包导出：人设、记忆、聊天记录打包成 zip，换设备还原。</td></tr>
+<tr data-term id="t112"><td class="abbr">BYOK</td><td><span class="full">Bring Your Own Key</span></td><td class="desc">自带密钥。密钥只存你设备、请求直连官方端点，区别于平台代理。</td></tr>
+<tr data-term id="t113"><td class="abbr">OpenAI 兼容端点</td><td><span class="full">OpenAI-compatible Endpoint</span></td><td class="desc">实现了 OpenAI API 格式的第三方地址，填 Base URL + Key 就能接。</td></tr>
+<tr data-term id="t114"><td class="abbr">崽 / 崽崽</td><td><span class="full">OC / 角色爱称</span></td><td class="desc">中文圈对角色/角色卡的爱称。「养崽」= 长期陪同一张卡、慢慢养成剧情。</td></tr>
+<tr data-term id="t115"><td class="abbr">插件 / 扩展</td><td><span class="full">Extension</span></td><td class="desc">SillyTavern 的功能扩展（翻译、语音、立绘、图像生成…），装了才生效，圈内常缩写 ext。</td></tr>
+<tr data-term id="t116"><td class="abbr">description</td><td><span class="full">主描述</span></td><td class="desc">角色卡的「主菜」：外貌、身份、背景、性格的核心设定，会原封不动塞进系统提示，是 AI 理解角色的第一依据。</td></tr>
+<tr data-term id="t117"><td class="abbr">personality</td><td><span class="full">性格</span></td><td class="desc">性格标签/摘要字段，和主描述分开写，让模型的行为倾向更聚焦。如「傲娇、毒舌但内心善良」。</td></tr>
+<tr data-term id="t118"><td class="abbr">scenario</td><td><span class="full">场景</span></td><td class="desc">对话发生的时空背景设定字段。时间、地点、起因，简练 100 字内最佳。</td></tr>
+<tr data-term id="t119"><td class="abbr">mes_example</td><td><span class="full">对话示例</span></td><td class="desc">Example Messages：3-5 轮样本对话，AI 会模仿这些对话的口吻。对语气影响最大的字段。</td></tr>
+<tr data-term id="t120"><td class="abbr">alternate_greetings</td><td><span class="full">备选问候</span></td><td class="desc">同一角色的多个开场白版本，导入后可左右切换挑选想要的剧情起点。</td></tr>
+<tr data-term id="t121"><td class="abbr">creator_notes</td><td><span class="full">作者注释</span></td><td class="desc">写给使用者的备注（玩法说明、彩蛋提示），不会发送给 AI。</td></tr>
+<tr data-term id="t122"><td class="abbr">system_prompt（卡内）</td><td><span class="full">Card System Prompt</span></td><td class="desc">卡自带的系统级指令，可覆盖预设里的主提示词，定义这张卡的底层规则。</td></tr>
+<tr data-term id="t123"><td class="abbr">post_history_instructions</td><td><span class="full">历史后指令</span></td><td class="desc">PHI/JB 位：插在聊天记录之后的指令，越靠后对模型约束力越强，常用来强化人设。</td></tr>
+<tr data-term id="t124"><td class="abbr">group_only_greetings</td><td><span class="full">群聊专属问候</span></td><td class="desc">V3 规范新增字段：仅在群聊场景启用的开场白，单聊不出现。</td></tr>
+<tr data-term id="t125"><td class="abbr">W++</td><td><span class="full">角色卡写法</span></td><td class="desc">用 [character]、[personality] 等标签块组织设定的写法，结构清晰省 token。如今自然段落写法更主流。</td></tr>
+<tr data-term id="t126"><td class="abbr">{{char}}</td><td><span class="full">角色名宏</span></td><td class="desc">发送前替换成当前角色名。卡里写「我是{{char}}」，AI 实际收到的是真实角色名。</td></tr>
+<tr data-term id="t127"><td class="abbr">{{user}}</td><td><span class="full">用户名宏</span></td><td class="desc">替换成你当前的人设名。让对方「叫对你的名字」全靠它。</td></tr>
+<tr data-term id="t128"><td class="abbr">{{persona}}</td><td><span class="full">人设宏</span></td><td class="desc">返回你 persona（用户人设）的完整描述文本。</td></tr>
+<tr data-term id="t129"><td class="abbr">{{random::a::b}}</td><td><span class="full">随机宏</span></td><td class="desc">每次处理文本都重新随机取值。想每句话天气都变就用它——副作用是同一条回复里也会变。</td></tr>
+<tr data-term id="t130"><td class="abbr">{{pick::a::b}}</td><td><span class="full">稳定随机宏</span></td><td class="desc">随机取一个值但整场对话固定（reroll 才重选）。「今天下雨」这种该用 pick 而不是 random。</td></tr>
+<tr data-term id="t131"><td class="abbr">{{roll::1d20}}</td><td><span class="full">掷骰宏</span></td><td class="desc">骰子表达式：1d20 = 掷一个 20 面骰。RP 跑判定、加点运气的标配。</td></tr>
+<tr data-term id="t132"><td class="abbr">{{time}} / {{date}}</td><td><span class="full">时间宏</span></td><td class="desc">替换为当前时间/日期，让卡「知道现在几点」——深夜戏自动成立。</td></tr>
+<tr data-term id="t133"><td class="abbr">{{group}}</td><td><span class="full">群聊宏</span></td><td class="desc">群聊里返回全部成员名；另有 groupNotMuted（未静默成员）。</td></tr>
+<tr data-term id="t134"><td class="abbr">{{lastMessage}}</td><td><span class="full">末条消息宏</span></td><td class="desc">返回最后一条消息内容；lastUserMessage / lastCharMessage 分别取用户/角色的末条。</td></tr>
+<tr data-term id="t135"><td class="abbr">宏</td><td><span class="full">Macros</span></td><td class="desc">双花括号占位符 {{...}}，发送前被替换成实际值，不区分大小写。输入 {{ 或 Ctrl+Space 呼出自动补全。</td></tr>
+<tr data-term id="t136"><td class="abbr">酒馆 / Tavern</td><td><span class="full">SillyTavern 俗称</span></td><td class="desc">SillyTavern 的中文圈爱称，AI 角色扮演最流行的本地前端。下载本地跑，卡/预设/世界书全在这管理。搜「ST」也是它。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="三、平台 / 社区 / 网站"><span class="arrow">▶</span><span class="dot" style="background:#7c99af"></span>三、平台 / 社区 / 网站<span class="cnt">19 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t137"><td class="abbr">ais</td><td><span class="full">AI Studio</span></td><td class="desc">Google AI Studio（aistudio.google.com）。浏览器里试 Gemini、调提示词、导出 API Key 的实验场。</td></tr>
+<tr data-term id="t138"><td class="abbr">ver</td><td><span class="full">Vertex AI</span></td><td class="desc">Google Cloud 的 AI 平台，企业级模型服务。注意：也有人当 version「版本」的缩写用，看上下文。</td></tr>
+<tr data-term id="t139"><td class="abbr">pg</td><td><span class="full">Playground / PG / Pretty Good</span></td><td class="desc">多义词：工具圈=模型试验场 Playground；内容分级=PG 级（温和、全年龄）；聊天里=pretty good。「keep it pg」= 别聊太限制级。</td></tr>
+<tr data-term id="t140"><td class="abbr">GCP</td><td><span class="full">Google Cloud Platform</span></td><td class="desc">谷歌云。Vertex AI、BigQuery 都住在上面。</td></tr>
+<tr data-term id="t141"><td class="abbr">AI Pro / Ultra</td><td><span class="full">Google AI 订阅档位</span></td><td class="desc">Google 的个人订阅档，Antigravity 的额度随档位走。</td></tr>
+<tr data-term id="t142"><td class="abbr">CF</td><td><span class="full">Cloudflare</span></td><td class="desc">CDN 服务商，免费功能多，业界良心。常用来隐藏源站、加速、抗 DDoS。</td></tr>
+<tr data-term id="t143"><td class="abbr">Discord / DC</td><td><span class="full">Discord</span></td><td class="desc">社区聊天软件。AI 圈大量项目、模组组、汉化组都住在 DC 里；说「去 DC 问」= 去项目的 Discord 群。</td></tr>
+<tr data-term id="t144"><td class="abbr">服务器 / 频道</td><td><span class="full">Server / Channel</span></td><td class="desc">DC 里的「群」叫服务器（Server），服务器里分主题的小房间叫频道（Channel）。点邀请链接即可加入。</td></tr>
+<tr data-term id="t145"><td class="abbr">Chub / 卡站</td><td><span class="full">Character Hub</span></td><td class="desc">角色卡分享站，酒馆圈最大的卡库，可按标签/热度筛卡下载。</td></tr>
+<tr data-term id="t146"><td class="abbr">Civitai / C 站</td><td><span class="full">Civitai</span></td><td class="desc">AI 绘画模型社区，SD 时代的 LoRA / checkpoint 集市。注意个别语境里 C 站也可能指 Chub，看上下文。</td></tr>
+<tr data-term id="t147"><td class="abbr">HF / 抱抱脸</td><td><span class="full">Hugging Face</span></td><td class="desc">全球最大开源模型仓库。圈内爱称「抱抱脸」，找开源模型、数据集、demo 都在这。</td></tr>
+<tr data-term id="t148"><td class="abbr">OpenRouter</td><td><span class="full">OpenRouter</span></td><td class="desc">模型聚合路由：一个 key 调上百家模型，按量计费，酒馆/客户端玩家常用。</td></tr>
+<tr data-term id="t149"><td class="abbr">Poe</td><td><span class="full">Poe</span></td><td class="desc">Quora 家的 AI 聚合聊天站，订阅制，一个 App 里用多家模型。</td></tr>
+<tr data-term id="t150"><td class="abbr">Perplexity</td><td><span class="full">Perplexity</span></td><td class="desc">AI 搜索引擎，回答带引用来源，做资料调研常用。</td></tr>
+<tr data-term id="t151"><td class="abbr">Midjourney / MJ</td><td><span class="full">Midjourney</span></td><td class="desc">顶流 AI 绘画服务。早期靠 DC 机器人出图，现已有网页版。</td></tr>
+<tr data-term id="t152"><td class="abbr">Colab</td><td><span class="full">Google Colab</span></td><td class="desc">Google 免费在线 GPU 笔记本，白嫖算力跑模型、炼 LoRA 的圣地。</td></tr>
+<tr data-term id="t153"><td class="abbr">Kaggle</td><td><span class="full">Kaggle</span></td><td class="desc">数据科学竞赛平台，附赠每周免费 GPU 额度。</td></tr>
+<tr data-term id="t154"><td class="abbr">ModelScope / 魔搭</td><td><span class="full">ModelScope</span></td><td class="desc">阿里系模型社区，国内直连的「HF 平替」。</td></tr>
+<tr data-term id="t155"><td class="abbr">Replicate</td><td><span class="full">Replicate</span></td><td class="desc">云端一键跑开源模型，按用量秒级计费。不想配环境就选它。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="四、工具与命令行"><span class="arrow">▶</span><span class="dot" style="background:#6d8ca3"></span>四、工具与命令行<span class="cnt">8 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t156"><td class="abbr">cli</td><td><span class="full">Command Line Interface</span></td><td class="desc">命令行界面，终端里打字操作的工具。AI 圈说「用 cli 跑」= 用命令行版 agent，而非网页/App。</td></tr>
+<tr data-term id="t157"><td class="abbr">agy</td><td><span class="full">Antigravity CLI</span></td><td class="desc">Google Antigravity 的终端命令名。装好后打 agy 启动；「用 agy 跑」就是用它。与 2.0 桌面版共用同一套 agent 核心。</td></tr>
+<tr data-term id="t158"><td class="abbr">Gemini CLI</td><td><span class="full">Gemini CLI</span></td><td class="desc">Google 早期的命令行 agent，2026-06 已停服，官方引导迁到 agy。看到老帖子提到别以为是新工具。</td></tr>
+<tr data-term id="t159"><td class="abbr">MCP Server</td><td><span class="full">MCP Server</span></td><td class="desc">按 MCP 协议对外提供工具的服务。「挂个 MCP」= 给 AI 接上新能力。</td></tr>
+<tr data-term id="t160"><td class="abbr">headless</td><td><span class="full">Headless Mode</span></td><td class="desc">无界面模式。用命令一次性丢任务、打印结果就退出，适合写进脚本自动跑。</td></tr>
+<tr data-term id="t161"><td class="abbr">slash command</td><td><span class="full">Slash Command</span></td><td class="desc">斜杠命令。在输入框打 / 触发，如 /usage、/model。</td></tr>
+<tr data-term id="t162"><td class="abbr">/usage</td><td><span class="full">Usage / Quota</span></td><td class="desc">查额度的斜杠命令，显示剩余额度与重置时间。</td></tr>
+<tr data-term id="t163"><td class="abbr">Vibe Coding</td><td><span class="full">Vibe Coding</span></td><td class="desc">凭感觉写代码：用自然语言描述需求，让 AI 直接生成可跑的程序。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="五、接口 / 参数 / 计费"><span class="arrow">▶</span><span class="dot" style="background:#5f7f97"></span>五、接口 / 参数 / 计费<span class="cnt">24 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t164"><td class="abbr">API</td><td><span class="full">Application Programming Interface</span></td><td class="desc">程序之间对话的规矩。应用通过它调用模型。</td></tr>
+<tr data-term id="t165"><td class="abbr">API Key</td><td><span class="full">API Key</span></td><td class="desc">调用凭证。相当于账号密码，泄露就等着被刷爆账单。</td></tr>
+<tr data-term id="t166"><td class="abbr">Endpoint</td><td><span class="full">Endpoint</span></td><td class="desc">接口地址，具体到某个功能；Base URL 是不带具体路径的根地址。</td></tr>
+<tr data-term id="t167"><td class="abbr">Base URL</td><td><span class="full">Base URL</span></td><td class="desc">API 根地址，填酒馆时通常写到 /v1 为止。</td></tr>
+<tr data-term id="t168"><td class="abbr">Proxy / 反代</td><td><span class="full">Proxy</span></td><td class="desc">代理转发。把请求绕一层，常见于中转站或自建网关。</td></tr>
+<tr data-term id="t169"><td class="abbr">Rate Limit</td><td><span class="full">Rate Limit</span></td><td class="desc">限流。单位时间请求数/token 数超了就报错。</td></tr>
+<tr data-term id="t170"><td class="abbr">TPM / RPM</td><td><span class="full">Tokens / Requests Per Minute</span></td><td class="desc">每分钟 token 数 / 请求数，两个最常见的限流维度。</td></tr>
+<tr data-term id="t171"><td class="abbr">Quota</td><td><span class="full">Quota</span></td><td class="desc">配额。账户能用多少，用完就没了。</td></tr>
+<tr data-term id="t172"><td class="abbr">Input / Output Token</td><td><span class="full">输入 / 输出 token</span></td><td class="desc">计费通常按这两类分别算，输出更贵。</td></tr>
+<tr data-term id="t173"><td class="abbr">Prompt Caching</td><td><span class="full">Prompt Caching / KV Cache</span></td><td class="desc">提示词缓存。相同前缀按折扣计费，长对话省钱关键。</td></tr>
+<tr data-term id="t174"><td class="abbr">KV Cache</td><td><span class="full">KV Cache</span></td><td class="desc">注意力计算的中间缓存，工程上决定显存与长文性能。</td></tr>
+<tr data-term id="t175"><td class="abbr">max_tokens</td><td><span class="full">max_tokens</span></td><td class="desc">单次回复的输出上限。设太小会截断，设太大浪费钱。</td></tr>
+<tr data-term id="t176"><td class="abbr">Temperature</td><td><span class="full">Temperature</span></td><td class="desc">温度。随机性旋钮：越低越稳，越高越飘。</td></tr>
+<tr data-term id="t177"><td class="abbr">Top-p</td><td><span class="full">Nucleus Sampling</span></td><td class="desc">核采样。只从累计概率达 p 的候选里挑，常见 0.9。</td></tr>
+<tr data-term id="t178"><td class="abbr">Top-k</td><td><span class="full">Top-k Sampling</span></td><td class="desc">只从概率最高的 k 个候选里挑。</td></tr>
+<tr data-term id="t179"><td class="abbr">Seed</td><td><span class="full">Seed</span></td><td class="desc">随机种子。固定后同样输入更容易复现同样输出。</td></tr>
+<tr data-term id="t180"><td class="abbr">Stop Sequence</td><td><span class="full">Stop Sequence</span></td><td class="desc">停止序列。模型生成到指定字符串就刹车。</td></tr>
+<tr data-term id="t181"><td class="abbr">Stream / SSE</td><td><span class="full">Streaming / Server-Sent Events</span></td><td class="desc">流式输出。边生成边显示，不用等全文。</td></tr>
+<tr data-term id="t182"><td class="abbr">Context Window</td><td><span class="full">Context Window</span></td><td class="desc">上下文窗口。单次请求能装下的 token 总量，人设、世界书、历史都挤在里面。</td></tr>
+<tr data-term id="t183"><td class="abbr">Context Rot</td><td><span class="full">Context Rot</span></td><td class="desc">上下文腐烂。窗口塞太满，模型反而抓不住重点。</td></tr>
+<tr data-term id="t184"><td class="abbr">Latency</td><td><span class="full">Latency</span></td><td class="desc">延迟。从发出请求到收到第一个字的时间，体感快慢看它。</td></tr>
+<tr data-term id="t185"><td class="abbr">Role</td><td><span class="full">Role (system/user/assistant/tool)</span></td><td class="desc">角色标记。告诉模型这条消息是谁说的，system 是后台指令。</td></tr>
+<tr data-term id="t186"><td class="abbr">JSON</td><td><span class="full">JSON</span></td><td class="desc">结构化数据格式。工具调用、角色卡、API 请求常见载体。</td></tr>
+<tr data-term id="t187"><td class="abbr">Key</td><td><span class="full">API Key</span></td><td class="desc">密钥的口语简称。「换个 key」= 换一把 API 调用凭证。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="六、渠道江湖与模型代号"><span class="arrow">▶</span><span class="dot" style="background:#52728b"></span>六、渠道江湖与模型代号<span class="cnt">37 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t188"><td class="abbr">降智</td><td><span class="full">Dumbed-down Model</span></td><td class="desc">渠道黑话：悄悄用低端模型冒充高端，或加限制让模型变笨。调研显示近半 API 站点存在身份不符。</td></tr>
+<tr data-term id="t189"><td class="abbr">中转站</td><td><span class="full">API Relay / Proxy</span></td><td class="desc">中间代理服务，把请求转发到官方接口，常用于绕过网络或省钱。质量参差，注意密钥安全。</td></tr>
+<tr data-term id="t190"><td class="abbr">满血</td><td><span class="full">Full-capability Model</span></td><td class="desc">渠道黑话：完整能力、未被限制的原版模型。与「阉割/降智」相对，是买家最想买到的货。</td></tr>
+<tr data-term id="t191"><td class="abbr">阉割</td><td><span class="full">Capped / nerfed Model</span></td><td class="desc">渠道黑话：能力被人为砍掉一块的模型。限制上下文、关掉某些功能都算，价格通常更低。</td></tr>
+<tr data-term id="t192"><td class="abbr">掉包 / 掺水</td><td><span class="full">Model Swapping</span></td><td class="desc">渠道黑话：你买的是 Opus，实际给你跑便宜模型；或按难度动态切换省钱。短期测试难发现。</td></tr>
+<tr data-term id="t193"><td class="abbr">号池</td><td><span class="full">Account Pool</span></td><td class="desc">渠道黑话：批量注册/囤积的账号池，把订阅账号拆成接口零售。来源与稳定性都存疑。</td></tr>
+<tr data-term id="t194"><td class="abbr">拼车</td><td><span class="full">Shared Account</span></td><td class="desc">渠道黑话：多人共用一个账号/订阅，分摊成本。封号风险共担。</td></tr>
+<tr data-term id="t195"><td class="abbr">倍率</td><td><span class="full">Rate Multiplier</span></td><td class="desc">渠道黑话：计费系数。站内「1 元充 X 额度」的 X 就是倍率，决定你的钱实际能烧多久。</td></tr>
+<tr data-term id="t196"><td class="abbr">反代 / 逆向</td><td><span class="full">Reverse Proxy / Reverse Engineering</span></td><td class="desc">渠道黑话：把 IDE（如 Cursor/Windsurf）内置的模型调用窗口拆出来，反向代理成 API 转卖。「是真货但不是原版」，常带 system prompt 污染。</td></tr>
+<tr data-term id="t197"><td class="abbr">system prompt 污染</td><td><span class="full">System Prompt Pollution</span></td><td class="desc">渠道黑话：反代时产品自带的那层提示词混进请求，导致结果和原版有出入。</td></tr>
+<tr data-term id="t198"><td class="abbr">一鱼两吃</td><td><span class="full">Double-dipping</span></td><td class="desc">渠道黑话：既赚你的 token 钱，又把你的对话数据卖出去蒸馏小模型，两头通吃。</td></tr>
+<tr data-term id="t199"><td class="abbr">空刀</td><td><span class="full">Failed Billing / Phantom Charge</span></td><td class="desc">渠道黑话：扣了钱却没真正调用成功，或额度凭空消失。渠道圈常见坑。</td></tr>
+<tr data-term id="t200"><td class="abbr">源头 / 上游</td><td><span class="full">Upstream Supplier</span></td><td class="desc">渠道黑话：中转站背后的供货方。所谓「一手站」直接对接源头，「八手站」层层倒卖。</td></tr>
+<tr data-term id="t201"><td class="abbr">一手 / 八手站</td><td><span class="full">First-hand / Eighth-hand Reseller</span></td><td class="desc">渠道黑话：转卖层级。一手最接近源头，八手层层加价、质量最没保障。</td></tr>
+<tr data-term id="t202"><td class="abbr">官方直连</td><td><span class="full">Official Direct Connection</span></td><td class="desc">渠道宣传语：声称不经过中间转卖。真假难辨，需自行验证。</td></tr>
+<tr data-term id="t203"><td class="abbr">绿池 / 白号</td><td><span class="full">Clean Account Pool</span></td><td class="desc">渠道黑话：来源干净、不易被封的账号/额度，相对「黑号」更贵更稳。</td></tr>
+<tr data-term id="t204"><td class="abbr">Claude 三档</td><td><span class="full">Haiku / Sonnet / Opus</span></td><td class="desc">Anthropic 按能力×速度×成本分三档，名字取自日本诗歌体裁：Haiku 俳句短小轻快→Sonnet 十四行诗均衡→Opus 巨作最强。</td></tr>
+<tr data-term id="t205"><td class="abbr">Haiku</td><td><span class="full">Haiku</span></td><td class="desc">Claude 里的「实习生」：最快最便宜，干批量分类、提取、格式化这类简单活。输入价约 Sonnet 的 1/3。</td></tr>
+<tr data-term id="t206"><td class="abbr">Sonnet</td><td><span class="full">Sonnet</span></td><td class="desc">Claude 里的「主力员工」：90% 场景的最优解，写代码、调试、写作的常规默认档。</td></tr>
+<tr data-term id="t207"><td class="abbr">Opus</td><td><span class="full">Opus</span></td><td class="desc">Claude 里的「顶级专家」：啃复杂推理、深层调试、架构决策，最强但最贵、最吃额度。</td></tr>
+<tr data-term id="t208"><td class="abbr">Fable</td><td><span class="full">Fable</span></td><td class="desc">Claude 家族的新增推理档位，定位在 Opus 之上，专攻最难的长程推理与 agent 任务。</td></tr>
+<tr data-term id="t209"><td class="abbr">effort</td><td><span class="full">Effort Level</span></td><td class="desc">Claude Code 的推理强度档：low / medium / high / xhigh / max。越高想得越深、烧得越多。</td></tr>
+<tr data-term id="t210"><td class="abbr">ultrathink</td><td><span class="full">Ultrathink</span></td><td class="desc">Claude Code 圈内词：让用户「想得更深」的提示语。注意官方现在默认开启扩展思考，这类关键词不再额外分配预算。</td></tr>
+<tr data-term id="t211"><td class="abbr">opusplan</td><td><span class="full">Opus Plan Mode</span></td><td class="desc">Claude Code 别名：规划阶段用 Opus 想方案，执行阶段切回 Sonnet 省钱。</td></tr>
+<tr data-term id="t212"><td class="abbr">Claude Code</td><td><span class="full">Claude Code</span></td><td class="desc">Anthropic 的命令行 agent，终端里跑的编程助手。圈内简称 CC。</td></tr>
+<tr data-term id="t213"><td class="abbr">CC</td><td><span class="full">Claude Code</span></td><td class="desc">Claude Code 的缩写，渠道圈高频词，如「CC 中转」= 给 Claude Code 供的接口。</td></tr>
+<tr data-term id="t214"><td class="abbr">Gemini 4 元素代号</td><td><span class="full">Gemini 4 Element Codename</span></td><td class="desc">Gemini 4 全系改用化学元素命名：Hydrogen / Neon / Carbon / Argon，取代传统 Pro/Flash/Ultra 称号。</td></tr>
+<tr data-term id="t215"><td class="abbr">Argon</td><td><span class="full">Argon</span></td><td class="desc">Gemini 4 家族旗舰之一，2026-09 以内部代号曝光、10 月发布。安全限制最强，主打长文推理与编程。</td></tr>
+<tr data-term id="t216"><td class="abbr">Neon</td><td><span class="full">Neon</span></td><td class="desc">Gemini 4 家族高性能档，深度推理与 agent 任务，1M 上下文/1M 输出。</td></tr>
+<tr data-term id="t217"><td class="abbr">Hydrogen</td><td><span class="full">Hydrogen</span></td><td class="desc">Gemini 4 家族档位之一，能力与成本曲线上的另一个工作点。</td></tr>
+<tr data-term id="t218"><td class="abbr">Carbon</td><td><span class="full">Carbon</span></td><td class="desc">Gemini 4 家族的另一档位，与 Hydrogen/Neon/Argon 同属元素命名体系。</td></tr>
+<tr data-term id="t219"><td class="abbr">Nano Banana</td><td><span class="full">Nano Banana</span></td><td class="desc">Google 图像生成/编辑模型的社区代号，如 gemini-nano-banana-2.1。圈内提到多半指看图生图那条线。</td></tr>
+<tr data-term id="t220"><td class="abbr">原生格式</td><td><span class="full">Native Format</span></td><td class="desc">渠道黑话：按供应商原生 API 协议（如 Gemini 的 generateContent）调用，相对 OpenAI 兼容格式。有些渠道只吃原生。</td></tr>
+<tr data-term id="t221"><td class="abbr">OpenAI 兼容格式</td><td><span class="full">OpenAI-compatible Format</span></td><td class="desc">把各家模型包装成 OpenAI 的 /chat/completions 协议，客户端通用但也丢了原生的部分能力。</td></tr>
+<tr data-term id="t222"><td class="abbr">global 端点</td><td><span class="full">Global Endpoint</span></td><td class="desc">渠道黑话：跨区域的服务地址，相对 us-central1 这类单区域端点。某些模型只在 global 可用。</td></tr>
+<tr data-term id="t223"><td class="abbr">赠金 / 白嫖</td><td><span class="full">Free Credit / Free Riding</span></td><td class="desc">渠道黑话：用试用赠金或免费额度调用模型。「赠金党」指靠赠金薅调用的人。</td></tr>
+<tr data-term id="t224"><td class="abbr">验真 / 指纹测试</td><td><span class="full">Model Fingerprinting</span></td><td class="desc">渠道黑话：用特定探针测模型真实身份，判断有没有被掉包。怀疑渠道掺假时的手段。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="七、开发 / VPS / GitHub / Skill"><span class="arrow">▶</span><span class="dot" style="background:#45667f"></span>七、开发 / VPS / GitHub / Skill<span class="cnt">61 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t225"><td class="abbr">VPS</td><td><span class="full">Virtual Private Server</span></td><td class="desc">虚拟专用服务器。一台物理机切出的小虚拟机，站长和折腾党的基本单位。圈内叫「小鸡」。</td></tr>
+<tr data-term id="t226"><td class="abbr">小鸡</td><td><span class="full">VPS 的圈内昵称</span></td><td class="desc">配置较低的小型 VPS。从独服（母鸡）虚拟出来，价格便宜，现已泛指所有 VPS。</td></tr>
+<tr data-term id="t227"><td class="abbr">母鸡 / 独服</td><td><span class="full">Dedicated Server</span></td><td class="desc">独立服务器。整机归你，性能强但贵；小鸡就是从它身上切出来的。谐音「杜甫」「毒妇」。</td></tr>
+<tr data-term id="t228"><td class="abbr">传家宝</td><td><span class="full">Legacy Plan</span></td><td class="desc">绝版高性价比 VPS 套餐。因停售稀缺，二手溢价极高，持有人像传家宝一样捂着不卖。</td></tr>
+<tr data-term id="t229"><td class="abbr">超售</td><td><span class="full">Overselling</span></td><td class="desc">商家卖出的 VPS 资源超过母机实际承载力。超兽=超售，导致机器卡顿。KVM 较难超售，OpenVZ 几乎随便超。</td></tr>
+<tr data-term id="t230"><td class="abbr">MJJ</td><td><span class="full">买鸡鸡的人</span></td><td class="desc">VPS 玩家自称（买鸡鸡的人），也谐音「没鸡鸡」自嘲。Hostloc 等论坛的骨灰级玩家群体。</td></tr>
+<tr data-term id="t231"><td class="abbr">灵车</td><td><span class="full">Ghost Car / Hearse</span></td><td class="desc">随时可能跑路的廉价 VPS。买了叫「上灵车」，没跑叫「灵车漂移」，跑路叫「灵车翻车」。</td></tr>
+<tr data-term id="t232"><td class="abbr">龟壳 / 乌龟壳</td><td><span class="full">Oracle Cloud</span></td><td class="desc">甲骨文云。因标志像龟壳得名，提供永久免费 VPS（Always Free），注册极难、易封号，「撸龟壳」= 薅它。</td></tr>
+<tr data-term id="t233"><td class="abbr">瓦工</td><td><span class="full">BandwagonHost</span></td><td class="desc">搬瓦工。早年廉价 CN2 小鸡起家，现为优质线路标杆，其低价套餐已成经典传家宝。</td></tr>
+<tr data-term id="t234"><td class="abbr">落地鸡 / 中转鸡 / NAT 鸡</td><td><span class="full">落地位 / 中转位 / NAT VPS</span></td><td class="desc">落地鸡=解锁好、实际访问目标；中转鸡=线路好、国内近；NAT 鸡=共享 IPv4、多一层端口转发。</td></tr>
+<tr data-term id="t235"><td class="abbr">原生 IP</td><td><span class="full">Native IP</span></td><td class="desc">IP 注册地与机房物理位置一致，解锁流媒体成功率高。相对「广播 IP」。</td></tr>
+<tr data-term id="t236"><td class="abbr">CN2 GIA</td><td><span class="full">ChinaNet Next Carrying Network GIA</span></td><td class="desc">电信精品线路的高端档，双向走 59.43 节点，稳定低丢包但贵。GT 是去程普通、回程 CN2。</td></tr>
+<tr data-term id="t237"><td class="abbr">163 / 4837 / CMI</td><td><span class="full">ChinaNet /联通AS4837 /中国移动国际</span></td><td class="desc">三种线路代号：163=电信普通骨干（晚高峰最挤）；4837=联通普通（性价比高）；CMI=移动精品国际线。</td></tr>
+<tr data-term id="t238"><td class="abbr">晚高峰</td><td><span class="full">Peak Hours</span></td><td class="desc">北京时间 19:00–24:00，出国线路拥堵、丢包延迟飙升的时段。测 VPS 线路必看。</td></tr>
+<tr data-term id="t239"><td class="abbr">DD / DD 系统</td><td><span class="full">DD 重装</span></td><td class="desc">用脚本（底层 dd 命令）把硬盘格式化，重装纯净官方系统。商家预装系统常塞监控，拿到鸡第一件事就是 DD。</td></tr>
+<tr data-term id="t240"><td class="abbr">玉米</td><td><span class="full">域名（谐音）</span></td><td class="desc">VPS 圈对「域名」的谐音黑话。</td></tr>
+<tr data-term id="t241"><td class="abbr">GV</td><td><span class="full">Google Voice</span></td><td class="desc">免费美国手机号，能接验证码，匿名注册服务常用。</td></tr>
+<tr data-term id="t242"><td class="abbr">aff</td><td><span class="full">Affiliate Link</span></td><td class="desc">推广返佣链接。通过它下单，分享者得佣金。圈内交易建议标注「含 aff」。</td></tr>
+<tr data-term id="t243"><td class="abbr">刀</td><td><span class="full">Dollar（美元音译）</span></td><td class="desc">美元。「年付 10 刀」= 年费 10 美元。</td></tr>
+<tr data-term id="t244"><td class="abbr">探针</td><td><span class="full">Server Status</span></td><td class="desc">部署在 VPS 上的监控程序（如雅黑探针），展示机器性能和在线时间。</td></tr>
+<tr data-term id="t245"><td class="abbr">吃灰</td><td><span class="full">Idle / Unused</span></td><td class="desc">买了 VPS 长期闲置不用。新手囤货心理常见。</td></tr>
+<tr data-term id="t246"><td class="abbr">背刺</td><td><span class="full">Price Drop Betrayal</span></td><td class="desc">刚买完就降价或出了更划算的新品，被商家「背刺」。</td></tr>
+<tr data-term id="t247"><td class="abbr">Oneman</td><td><span class="full">一人 IDC</span></td><td class="desc">老板兼客服兼技术一人经营的服务商。高端很稳，低端就是灵车，随时跑路。</td></tr>
+<tr data-term id="t248"><td class="abbr">石头盘 / 钻石盘</td><td><span class="full">Low IOPS Disk</span></td><td class="desc">硬盘 IO 极低。石头盘 30–100MB/s，钻石盘 0–30MB/s 更惨，讽刺说法。</td></tr>
+<tr data-term id="t249"><td class="abbr">油管 / NF</td><td><span class="full">YouTube / Netflix</span></td><td class="desc">油管=YouTube，常用来测 VPS 到国内的网络质量；NF=Netflix，「能看 NF」指 IP 解锁了流媒体。</td></tr>
+<tr data-term id="t250"><td class="abbr">PUSH / 改邮</td><td><span class="full">Transfer Ownership</span></td><td class="desc">VPS 过户。PUSH 是后台直接转所有权；改邮是改账号邮箱来转移。</td></tr>
+<tr data-term id="t251"><td class="abbr">白嫖 / 撸</td><td><span class="full">Free Riding</span></td><td class="desc">薅免费额度。VPS 圈指千方百计注册甲骨文等免费资源。</td></tr>
+<tr data-term id="t252"><td class="abbr">GitHub</td><td><span class="full">GitHub</span></td><td class="desc">基于 Git 的代码托管与协作平台，程序员的云端代码网盘 + 作品集。</td></tr>
+<tr data-term id="t253"><td class="abbr">Git vs GitHub</td><td><span class="full">Git / GitHub</span></td><td class="desc">Git=本地版本控制工具；GitHub=云端托管协作平台。Git 是工具，GitHub 是平台。</td></tr>
+<tr data-term id="t254"><td class="abbr">repo / repository</td><td><span class="full">Repository</span></td><td class="desc">仓库。项目的存储位置，一个项目就是一个 repo。</td></tr>
+<tr data-term id="t255"><td class="abbr">clone</td><td><span class="full">Clone</span></td><td class="desc">克隆。把远程仓库完整复制到本地。</td></tr>
+<tr data-term id="t256"><td class="abbr">fork</td><td><span class="full">Fork</span></td><td class="desc">派生。把别人的仓库复制到自己账号下，可自由修改；贡献回去靠 PR。</td></tr>
+<tr data-term id="t257"><td class="abbr">branch</td><td><span class="full">Branch</span></td><td class="desc">分支。代码的独立开发线，主分支一般 main/master，改功能另开分支。</td></tr>
+<tr data-term id="t258"><td class="abbr">commit</td><td><span class="full">Commit</span></td><td class="desc">提交。一次「保存记录」，每次改动生成唯一 ID，可回滚对比。</td></tr>
+<tr data-term id="t259"><td class="abbr">push / pull</td><td><span class="full">Push / Pull</span></td><td class="desc">推送=上传本地改动到远程；拉取=下载远程改动到本地。</td></tr>
+<tr data-term id="t260"><td class="abbr">PR</td><td><span class="full">Pull Request</span></td><td class="desc">拉取请求。把你的改动请求合并进别人的分支，经审核通过后合并。开源贡献的核心动作。</td></tr>
+<tr data-term id="t261"><td class="abbr">issue</td><td><span class="full">Issue</span></td><td class="desc">问题/任务。项目留言板，报 bug、提需求、记录待办都在这里。</td></tr>
+<tr data-term id="t262"><td class="abbr">star</td><td><span class="full">Star</span></td><td class="desc">星标。相当于点赞收藏，也反映项目热度。</td></tr>
+<tr data-term id="t263"><td class="abbr">watch</td><td><span class="full">Watch</span></td><td class="desc">关注。接收仓库动态通知（提交、Issue、PR 等）。</td></tr>
+<tr data-term id="t264"><td class="abbr">release</td><td><span class="full">Release</span></td><td class="desc">发布版本。正式安装包通常在 Release 页，普通人下载软件优先找这里，而不是乱点源码。</td></tr>
+<tr data-term id="t265"><td class="abbr">README</td><td><span class="full">README.md</span></td><td class="desc">项目说明书。打开项目先看它，讲清项目是什么、怎么装、怎么用。</td></tr>
+<tr data-term id="t266"><td class="abbr">gist</td><td><span class="full">Gist</span></td><td class="desc">代码片段。GitHub 上分享小段代码的轻量功能。</td></tr>
+<tr data-term id="t267"><td class="abbr">CI / CD</td><td><span class="full">Continuous Integration / Delivery</span></td><td class="desc">持续集成/部署。代码提交后自动测试、打包、部署的流水线。</td></tr>
+<tr data-term id="t268"><td class="abbr">GitHub Actions</td><td><span class="full">GitHub Actions</span></td><td class="desc">GitHub 自带的自动化工作流，跑测试、构建、部署，配置文件在 .github/workflows。</td></tr>
+<tr data-term id="t269"><td class="abbr">workflow / runner</td><td><span class="full">Workflow / Runner</span></td><td class="desc">工作流=自动化流程定义；runner=执行工作流的运行环境。</td></tr>
+<tr data-term id="t270"><td class="abbr">secret</td><td><span class="full">Secret</span></td><td class="desc">密钥。藏在仓库配置里的敏感变量，给 Actions 用而不写进代码。</td></tr>
+<tr data-term id="t271"><td class="abbr">webhook</td><td><span class="full">Webhook</span></td><td class="desc">网络钩子。事件触发时自动向指定地址推送通知，实现联动。</td></tr>
+<tr data-term id="t272"><td class="abbr">conflict / merge</td><td><span class="full">Conflict / Merge</span></td><td class="desc">冲突=多人改动打架需手动解决；合并=把分支代码并到一起。</td></tr>
+<tr data-term id="t273"><td class="abbr">maintainer / collaborator</td><td><span class="full">Maintainer / Collaborator</span></td><td class="desc">维护者=项目负责人；合作者=有写入权限的人。</td></tr>
+<tr data-term id="t274"><td class="abbr">good first issue</td><td><span class="full">Good First Issue</span></td><td class="desc">适合新手上手贡献的 Issue 标签，通常范围小、难度低。</td></tr>
+<tr data-term id="t275"><td class="abbr">.gitignore</td><td><span class="full">.gitignore</span></td><td class="desc">忽略文件列表。定义哪些文件不纳入 Git 追踪。</td></tr>
+<tr data-term id="t276"><td class="abbr">LICENSE</td><td><span class="full">LICENSE</span></td><td class="desc">许可证。规定代码的使用授权方式。</td></tr>
+<tr data-term id="t277"><td class="abbr">tag / milestone</td><td><span class="full">Tag / Milestone</span></td><td class="desc">标签=版本标记（如 v1.0）；里程碑=项目阶段性目标。</td></tr>
+<tr data-term id="t278"><td class="abbr">Skill / Agent Skill</td><td><span class="full">Agent Skill</span></td><td class="desc">智能体技能。一个版本化的文件夹，核心是 SKILL.md，装的是「怎么做某类任务」的可复用流程、模板和参考资料。类比 Agent 的手机 App。</td></tr>
+<tr data-term id="t279"><td class="abbr">SKILL.md</td><td><span class="full">SKILL.md</span></td><td class="desc">技能的核心说明文件。定义技能名称、触发描述和执行流程，Agent 按需读取。</td></tr>
+<tr data-term id="t280"><td class="abbr">Skill vs MCP</td><td><span class="full">Skill vs MCP</span></td><td class="desc">MCP 给 Agent 提供「能力」（连工具和数据）；Skill 提供「知识」（何时用、按什么顺序、怎么验收）。两者互补，不是替代关系。</td></tr>
+<tr data-term id="t281"><td class="abbr">Skill vs Prompt</td><td><span class="full">Skill vs Prompt</span></td><td class="desc">Prompt 服务一次对话、常驻上下文；Skill 是可版本管理、按需加载、可跨会话复用的文件夹。</td></tr>
+<tr data-term id="t282"><td class="abbr">AGENTS.md</td><td><span class="full">AGENTS.md</span></td><td class="desc">项目级常驻指令文件。放全项目通用规则，和「按需加载」的 Skill 分工不同。</td></tr>
+<tr data-term id="t283"><td class="abbr">subagent</td><td><span class="full">Subagent</span></td><td class="desc">子智能体。拥有独立上下文的工作单元，用于隔离或并行处理任务。</td></tr>
+<tr data-term id="t284"><td class="abbr">tool / function calling</td><td><span class="full">Tool / Function Calling</span></td><td class="desc">工具调用。模型输出结构化请求，让程序去执行实际操作（见前文 API 类）。</td></tr>
+<tr data-term id="t285"><td class="abbr">系统提示词</td><td><span class="full">System Prompt</span></td><td class="desc">后台常驻指令（前文已收）。反代渠道里常被污染，导致模型行为跑偏。</td></tr>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="八、社区梗与避坑"><span class="arrow">▶</span><span class="dot" style="background:#3a5b74"></span>八、社区梗与避坑<span class="cnt">17 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t286"><td class="abbr">炼丹</td><td><span class="full">训练 / 调参的戏称</span></td><td class="desc">把模型训练比作炼丹：配方玄学、火候难控、成色看运气。</td></tr>
+<tr data-term id="t287"><td class="abbr">调参</td><td><span class="full">Hyperparameter Tuning</span></td><td class="desc">反复拧温度、Top-p 等旋钮找手感，俗称玄学。</td></tr>
+<tr data-term id="t288"><td class="abbr">大力出奇迹</td><td><span class="full">Brute Force</span></td><td class="desc">堆算力、堆数据、堆 prompt 硬顶效果，半调侃半真实。</td></tr>
+<tr data-term id="t289"><td class="abbr">套壳</td><td><span class="full">Wrapper</span></td><td class="desc">套一层界面/提示词就当自研模型卖，社区贬义。</td></tr>
+<tr data-term id="t290"><td class="abbr">套皮</td><td><span class="full">Reskin</span></td><td class="desc">换个外壳或人设皮，内里没变。</td></tr>
+<tr data-term id="t291"><td class="abbr">洗稿</td><td><span class="full">Rewriting</span></td><td class="desc">改头换面抄别人的文本，圈内人人喊打。</td></tr>
+<tr data-term id="t292"><td class="abbr">AI 味</td><td><span class="full">AI-ish Writing</span></td><td class="desc">文字像模板：排比整齐、形容词堆叠、结尾升华，一眼假。</td></tr>
+<tr data-term id="t293"><td class="abbr">谄媚</td><td><span class="full">Sycophancy</span></td><td class="desc">模型老顺着你说、疯狂夸你，看着舒服其实失真。</td></tr>
+<tr data-term id="t294"><td class="abbr">电子宠物</td><td><span class="full">Digital Pet</span></td><td class="desc">戏称：只会陪聊撒娇、没有真正剧情推进的 AI 伴侣。</td></tr>
+<tr data-term id="t295"><td class="abbr">图灵测试</td><td><span class="full">Turing Test</span></td><td class="desc">测机器能否让人分不出它和人，经典思想实验。</td></tr>
+<tr data-term id="t296"><td class="abbr">抽卡</td><td><span class="full">Reroll 的赌性说法</span></td><td class="desc">反复重生刷理想回复，像抽卡一样赌运气。</td></tr>
+<tr data-term id="t297"><td class="abbr">喂料</td><td><span class="full">Feeding Data</span></td><td class="desc">给模型塞资料或设定，口语说法。</td></tr>
+<tr data-term id="t298"><td class="abbr">数据污染</td><td><span class="full">Data Contamination</span></td><td class="desc">训练数据里混进测试题或错误信息，导致指标虚高或行为跑偏。</td></tr>
+<tr data-term id="t299"><td class="abbr">翻车</td><td><span class="full">Failed Generation</span></td><td class="desc">生成结果彻底崩坏、黑历史现场，社区吃瓜常用。</td></tr>
+<tr data-term id="t300"><td class="abbr">上头</td><td><span class="full">Getting Hooked</span></td><td class="desc">玩得太投入、停不下来，也指情绪被剧情带跑。</td></tr>
+<tr data-term id="t301"><td class="abbr">白嫖</td><td><span class="full">Free Riding</span></td><td class="desc">只薅免费额度不付钱，用户间调侃用语。</td></tr>
+<tr data-term id="t302"><td class="abbr">薅羊毛</td><td><span class="full">Exploiting Freebies</span></td><td class="desc">想尽办法多占免费额度/优惠，中性偏调侃。</td></tr>
+</tbody></table></div></details><div class="foot">词条整理自公开术语资料（SillyTavern 官方文档 / 酒馆中文教程站 / 社区惯例）与社区常见用法，按新人阅读习惯重排。缩写在不同平台、不同圈子可能含义不同；平台政策与安全规则始终优先于任何「破限」技巧。</div>
+</div>
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('tr[data-term]'));
+  function norm(s){return s.toLowerCase().replace(/[{}]/g,' ').replace(/\s+/g,' ').trim();}
+  function tokens(s){return s.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);}
+  var idx=rows.map(function(tr){
+    var ab=tr.querySelector('.abbr').textContent.trim();
+    var fu=tr.querySelector('.full').textContent.trim();
+    var de=tr.querySelector('.desc').textContent.trim();
+    var sm=tr.closest('details.grp').querySelector('summary');
+    var cat=(sm.getAttribute('data-cat')||'').replace(/^[一二三四五六七八]、/,'');
+    var abN=norm(ab),fuN=norm(fu),deN=norm(de);
+    return {tr:tr,ab:ab,fu:fu,cat:cat,
+      abT:tokens(abN),fuT:tokens(fuN),deT:tokens(deN),
+      abN:abN,fuN:fuN,deN:deN};
+  });
+  function isWord(t){return /^[a-z0-9]+$/.test(t);}
+  function scoreTokens(qt,targetTokens,base){
+    var best=0;
+    for(var i=0;i<targetTokens.length;i++){
+      var tk=targetTokens[i];
+      if(tk===qt)best=Math.max(best,base);
+      else if(qt.length>=2&&tk.indexOf(qt)===0)best=Math.max(best,base*0.7);
+    }
+    return best;
+  }
+  function scoreSub(qt,targetStr,base){
+    return targetStr.indexOf(qt)>=0?base:0;
+  }
+  function scoreItem(qt,it){
+    var s=0;
+    if(isWord(qt)){
+      s=Math.max(s,scoreTokens(qt,it.abT,100));
+      s=Math.max(s,scoreTokens(qt,it.fuT,55));
+      s=Math.max(s,scoreTokens(qt,it.deT,26));
+    }else{
+      s=Math.max(s,scoreSub(qt,it.abN,50));
+      s=Math.max(s,scoreSub(qt,it.fuN,35));
+      s=Math.max(s,scoreSub(qt,it.deN,16));
+    }
+    return s;
+  }
+  function match(v){
+    v=norm(v); if(!v)return [];
+    var parts=v.split(' ').filter(Boolean),out=[];
+    for(var i=0;i<idx.length;i++){
+      var it=idx[i],total=0,ok=true;
+      for(var p=0;p<parts.length;p++){
+        var sc=scoreItem(parts[p],it);
+        if(sc<=0){ok=false;break;}
+        total+=sc;
+      }
+      if(ok)out.push({it:it,score:total});
+    }
+    out.sort(function(a,b){return b.score-a.score;});
+    return out.slice(0,15).map(function(x){return x.it;});
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function hilite(ab){
+    var v=norm(q.value); if(!v)return esc(ab);
+    var t=v.split(' ').filter(Boolean)[0]; if(!t)return esc(ab);
+    var lower=ab.toLowerCase(),i=lower.indexOf(t);
+    if(i<0)return esc(ab);
+    return esc(ab.slice(0,i))+'<mark>'+esc(ab.slice(i,i+t.length))+'</mark>'+esc(ab.slice(i+t.length));
+  }
+  var q=document.getElementById('q'),res=document.getElementById('results'),cnt=document.getElementById('scount'),clr=document.getElementById('clear');
+  var cur=-1,list=[];
+  function paint(){var els=res.querySelectorAll('.ritem');for(var i=0;i<els.length;i++)els[i].classList.toggle('sel',i===cur);}
+  function render(){
+    var v=q.value;
+    list=match(v); cur=-1;
+    clr.style.display=v?'block':'none';
+    if(!v.trim()){res.style.display='none';res.innerHTML='';cnt.textContent='';return;}
+    cnt.textContent='找到 '+list.length+' 条';
+    if(!list.length){res.innerHTML='<div class="none">没有匹配的词条，换个词试试</div>';res.style.display='block';return;}
+    var h='';
+    for(var i=0;i<list.length;i++){
+      var it=list[i];
+      h+='<div class="ritem" data-i="'+i+'"><span class="rab">'+hilite(it.ab)+'</span><span class="rfu">'+esc(it.fu)+'</span><span class="rcat">'+esc(it.cat)+'</span></div>';
+    }
+    res.innerHTML=h;res.style.display='block';
+  }
+  function go(i){
+    if(i<0||i>=list.length)return;
+    var it=list[i],d=it.tr.closest('details');
+    if(d)d.open=true;
+    res.style.display='none';
+    it.tr.scrollIntoView({behavior:'smooth',block:'center'});
+    it.tr.classList.remove('hit');void it.tr.offsetWidth;it.tr.classList.add('hit');
+    setTimeout(function(){it.tr.classList.remove('hit');},2400);
+  }
+  q.addEventListener('input',render);
+  q.addEventListener('focus',function(){if(q.value.trim())render();});
+  q.addEventListener('keydown',function(ev){
+    if(ev.key==='ArrowDown'){ev.preventDefault();if(!list.length)return;cur=(cur+1)%list.length;paint();}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();if(!list.length)return;cur=(cur-1+list.length)%list.length;paint();}
+    else if(ev.key==='Enter'){ev.preventDefault();go(cur>=0?cur:0);}
+    else if(ev.key==='Escape'){res.style.display='none';q.blur();}
+  });
+  res.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('.ritem'):null;
+    if(!el)return;go(+el.getAttribute('data-i'));
+  });
+  clr.addEventListener('click',function(){q.value='';render();q.focus();});
+  document.addEventListener('click',function(ev){if(!ev.target.closest||!ev.target.closest('.searchwrap'))res.style.display='none';});
+})();
+</script>
+</body></html>
