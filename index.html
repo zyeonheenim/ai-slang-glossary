@@ -87,17 +87,17 @@ tr.hit td{background:var(--flash)!important;animation:flash 1s ease 2}
 <header>
 <div class="kicker">Field Guide · AI 圈通行词典</div>
 <h1>AI 圈黑话速查手册</h1>
-<p class="sub">写给刚踏进 <strong>AI 圈</strong> 的朋友：满屏缩写不用慌。从模型概念、工具平台、社区网站到渠道江湖，按九个场景拆开，<strong>缩写加粗，人话解释在后</strong>。查不到的词，多半是某个社区自己造的。</p>
+<p class="sub">写给刚踏进 <strong>AI 圈</strong> 的朋友：满屏缩写不用慌。从模型概念、工具平台、社区网站到渠道江湖，按十个场景拆开，<strong>缩写加粗，人话解释在后</strong>。查不到的词，多半是某个社区自己造的。</p>
 <p class="quote">// 黑话不是高墙，是地图</p>
 <div class="meta">
-<span class="pill">词条 <b>327</b></span>
-<span class="pill">场景 <b>9 类</b></span>
+<span class="pill">词条 <b>381</b></span>
+<span class="pill">场景 <b>10 类</b></span>
 <span class="pill">版本 <b>词级精确搜索</b></span>
 </div>
 </header>
 
 <div class="searchwrap">
-<div class="searchbar"><span class="sicon">⌕</span><input id="q" type="text" placeholder="输入缩写或关键词，例如 md / {{char}} / safetensors / DC …" autocomplete="off" spellcheck="false"><button id="clear" title="清空">×</button><span class="scount" id="scount"></span></div>
+<div class="searchbar"><span class="sicon">⌕</span><input id="q" type="text" placeholder="输入缩写或关键词，例如 :: / {{}} / md / safetensors …" autocomplete="off" spellcheck="false"><button id="clear" title="清空">×</button><span class="scount" id="scount"></span></div>
 <div class="results" id="results"></div>
 <div class="shint">输入即查 · <kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 跳转到词条 · <kbd>Esc</kbd> 关闭</div>
 </div>
@@ -484,12 +484,68 @@ tr.hit td{background:var(--flash)!important;animation:flash 1s ease 2}
 <tr data-term id="t325"><td class="abbr">.lock</td><td><span class="full">Lockfile</span></td><td class="desc">依赖锁文件（package-lock.json、pnpm-lock.yaml、uv.lock）。锁定精确版本，保证换台机器装出一样的依赖。</td></tr>
 <tr data-term id="t326"><td class="abbr">.log</td><td><span class="full">Log</span></td><td class="desc">日志文件。程序运行时记下的事件流水，排错第一现场。</td></tr>
 <tr data-term id="t327"><td class="abbr">CLAUDE.md / AGENTS.md</td><td><span class="full">Agent 指令文件</span></td><td class="desc">给 AI 编程助手看的「README」：项目规则、构建测试命令、约定。每次会话常驻上下文。和 SKILL.md 分工：前者讲「这个项目怎么干活」，后者讲「这类任务怎么做」。</td></tr>
-</tbody></table></div></details><div class="foot">词条整理自公开术语资料（SillyTavern 官方文档 / 文件格式指南 / Agent Skills 规范 / 社区惯例）与社区常见用法，按新人阅读习惯重排。缩写在不同平台、不同圈子可能含义不同；平台政策与安全规则始终优先于任何「破限」技巧。</div>
+</tbody></table></div></details>
+<details class="grp" open><summary data-cat="十、符号黑话（跨圈词典）"><span class="arrow">▶</span><span class="dot" style="background:#1f4059"></span>十、符号黑话（跨圈词典）<span class="cnt">54 条</span></summary><div class="tblwrap"><table><thead><tr><th style="width:20%">缩写 / 词</th><th style="width:26%">全称 / 俗称</th><th>人话解释</th></tr></thead><tbody>
+<tr data-term id="t328"><td class="abbr">{{ }}</td><td><span class="full">双花括号 / Mustache</span></td><td class="desc">占位符语法。发送前被替换成真实值。酒馆宏、Handlebars 模板、很多前端框架都用它。输入 {{ 会触发自动补全，Ctrl+Space 也能呼出。</td></tr>
+<tr data-term id="t329"><td class="abbr">{{char}} / {{user}}</td><td><span class="full">角色名 / 用户名宏</span></td><td class="desc">见酒馆圈分类。双花括号里放宏名，不区分大小写，{{USER}} 和 {{user}} 是同一个。</td></tr>
+<tr data-term id="t330"><td class="abbr">{{#if}} … {{/if}}</td><td><span class="full">Handlebars 条件块</span></td><td class="desc">Handlebars 模板的条件语句。酒馆的 Story String 用它按字段有无拼接提示词：{{#if description}}…{{/if}} = 有描述才输出这段。</td></tr>
+<tr data-term id="t331"><td class="abbr">::</td><td><span class="full">双冒号</span></td><td class="desc">多义符号：①酒馆宏里当参数分隔符——{{random::红::绿::蓝}}；②Haskell/Scala 里表类型注解；③C++/Ruby 里表作用域/成员访问。看上下文。</td></tr>
+<tr data-term id="t332"><td class="abbr">::（酒馆参数分隔）</td><td><span class="full">Macro Argument Separator</span></td><td class="desc">{{macro::arg1::arg2}} 里分隔多个参数。单参数也可用空格：{{roll 1d20}} 和 {{roll::1d20}} 都行，但多参数必须用 ::。</td></tr>
+<tr data-term id="t333"><td class="abbr">|</td><td><span class="full">管道符 / 竖线</span></td><td class="desc">多义：①Shell/STscript 里把上一条的输出传给下一条（管道）；②正则里表「或」（cat|dog）；③位运算按位或。</td></tr>
+<tr data-term id="t334"><td class="abbr">||</td><td><span class="full">断管 / 双竖线</span></td><td class="desc">STscript 里两条命令之间的双管道：阻止上一条的输出自动注入成下一条的参数。单 | 是传值，双 || 是断开。</td></tr>
+<tr data-term id="t335"><td class="abbr">{: … :}</td><td><span class="full">闭包 / Closure</span></td><td class="desc">STscript 的块语句：一串命令包在 {: 和 :} 之间，只在执行到时才求值。用来写 if/else 分支、子命令，省掉大量转义。</td></tr>
+<tr data-term id="t336"><td class="abbr">\（反斜杠）</td><td><span class="full">转义符 / Escape</span></td><td class="desc">让特殊字符变回字面量。想输出一个真的 | 或 {{ 就得写 \| 或 \{\{。正则里 \. 才匹配点号本身。</td></tr>
+<tr data-term id="t337"><td class="abbr">/?</td><td><span class="full">斜杠命令查询</span></td><td class="desc">酒馆输入框里输 /? macros 可列出所有已注册宏及说明。/ 开头是 STscript 命令，/? 是查询帮助。</td></tr>
+<tr data-term id="t338"><td class="abbr">{{pipe}}</td><td><span class="full">管道值宏</span></td><td class="desc">STscript 特殊宏，返回上一条命令写入管道的输出值。配合 | 串联命令用。</td></tr>
+<tr data-term id="t339"><td class="abbr">=&gt;</td><td><span class="full">胖箭头 / Fat Arrow</span></td><td class="desc">JS/TS 里的箭头函数简写：x =&gt; x*2。也见于 Scala、PHP 的 lambda。区别于 -&gt;。</td></tr>
+<tr data-term id="t340"><td class="abbr">-&gt;</td><td><span class="full">细箭头 / Arrow</span></td><td class="desc">多义：C/C++ 里通过指针访问成员（p-&gt;x）；JS 箭头函数（(x) =&gt; x）；Haskell 里表函数类型（Int -&gt; Int）。</td></tr>
+<tr data-term id="t341"><td class="abbr">:: (Haskell)</td><td><span class="full">类型声明 / Type Signature</span></td><td class="desc">Haskell 里表示「属于某类型」：x :: Int 读作「x 的类型是 Int」。和酒馆的 :: 长得一样、意思完全不同。</td></tr>
+<tr data-term id="t342"><td class="abbr">&amp;</td><td><span class="full">与 / 引用</span></td><td class="desc">多义：按位与（5&amp;3=1）、逻辑与（&amp;&amp;）、C 里取地址（&amp;x）、URL 里查询参数分隔符、Shell 里后台运行（cmd &amp;）。</td></tr>
+<tr data-term id="t343"><td class="abbr">&amp;&amp;</td><td><span class="full">逻辑与 / 双与</span></td><td class="desc">短路与：左边为假就不算右边。Shell 里 cmd1 &amp;&amp; cmd2 = 前者成功才执行后者。</td></tr>
+<tr data-term id="t344"><td class="abbr">~</td><td><span class="full">波浪号</span></td><td class="desc">多义：Linux 里代表家目录（~/docs）；版本语义里表「大约」（~1.2.3）；位运算按位非。</td></tr>
+<tr data-term id="t345"><td class="abbr">^</td><td><span class="full">脱字符 / Caret</span></td><td class="desc">多义：正则里匹配行首（^abc）；位运算异或；Markdown 里上标；Git 里 ^ 表父提交（HEAD^）。</td></tr>
+<tr data-term id="t346"><td class="abbr">$</td><td><span class="full">美元符</span></td><td class="desc">多义：Shell 里取变量（$HOME）、正则里匹配行尾、JS 模板字符串插值（${x}）、正则/Bash 里表行结束。</td></tr>
+<tr data-term id="t347"><td class="abbr">*</td><td><span class="full">星号 / 通配符</span></td><td class="desc">多义：通配符（*.txt 匹配所有 txt）；正则里「前一个字符出现 0 次或多次」；Markdown 斜体/列表；C 里指针解引用。</td></tr>
+<tr data-term id="t348"><td class="abbr">?</td><td><span class="full">问号</span></td><td class="desc">多义：正则里「0 或 1 次」或懒惰匹配；全局变量前缀（STscript 里 ?var）；URL 查询串起点；可选链（obj?.x）。</td></tr>
+<tr data-term id="t349"><td class="abbr">...</td><td><span class="full">省略号 / Ellipsis</span></td><td class="desc">多义：可变参数（JS rest、Python *args）；省略；Git 里 HEAD...branch 表比较范围。</td></tr>
+<tr data-term id="t350"><td class="abbr">@</td><td><span class="full">艾特 / At</span></td><td class="desc">多义：社交平台 @提及；邮箱分隔符；Python 装饰器（@decorator）；CSS 媒体查询（@media）；npm 作用域包（@scope/pkg）。</td></tr>
+<tr data-term id="t351"><td class="abbr">#</td><td><span class="full">井号 / Hash</span></td><td class="desc">多义：Markdown 标题（# 一级）；社交平台话题标签；GitHub issue 编号（#123）；注释（Python/Shell）；CSS id 选择器。</td></tr>
+<tr data-term id="t352"><td class="abbr">##</td><td><span class="full">双井号</span></td><td class="desc">Markdown 二级标题。Github README 里 ## 是分节标题，# 是文档大标题。</td></tr>
+<tr data-term id="t353"><td class="abbr">```</td><td><span class="full">三反引号</span></td><td class="desc">Markdown 代码块围栏。可跟语言名高亮：```js … ```。行内代码用单个反引号 `code`。</td></tr>
+<tr data-term id="t354"><td class="abbr">---</td><td><span class="full">三连横线</span></td><td class="desc">多义：YAML frontmatter 的起止分隔（SKILL.md 开头那对 ---）；Markdown 水平分割线；Git diff 里删除行。</td></tr>
+<tr data-term id="t355"><td class="abbr">&lt; &gt;</td><td><span class="full">尖括号 / 角括号</span></td><td class="desc">多义：HTML/XML 标签（&lt;div&gt;）；泛型（List&lt;String&gt;）；比较运算；邮件/URL 里的占位提示（&lt;你的key&gt;）。</td></tr>
+<tr data-term id="t356"><td class="abbr">[ ]</td><td><span class="full">方括号</span></td><td class="desc">多义：数组下标（arr[0]）；Markdown 链接（[文字](url)）；正则字符集（[abc]）；W++ 角色卡写法里的字段标签。</td></tr>
+<tr data-term id="t357"><td class="abbr">( )</td><td><span class="full">圆括号</span></td><td class="desc">多义：函数调用；正则分组并捕获；数学运算优先级。正则里 (?:...) 是非捕获分组（分组但不保存）。</td></tr>
+<tr data-term id="t358"><td class="abbr">{ }</td><td><span class="full">花括号</span></td><td class="desc">多义：代码块（JS）；正则量词（a{2,4}）；模板插值；对象字面量。和 {{ }} 双花括号不是一回事。</td></tr>
+<tr data-term id="t359"><td class="abbr">/</td><td><span class="full">斜杠 / Slash</span></td><td class="desc">多义：路径分隔（Unix/URL）；除法；正则定界（/pattern/）；STscript 命令前缀（/echo）；日期（2026/12/05）。</td></tr>
+<tr data-term id="t360"><td class="abbr">//</td><td><span class="full">双斜杠</span></td><td class="desc">多义：JS/C/Java 行注释；协议相对 URL（//cdn.xxx.com）；整除（Python 3）。</td></tr>
+<tr data-term id="t361"><td class="abbr">.</td><td><span class="full">点号</span></td><td class="desc">多义：正则里匹配任意单字符（除换行）；文件路径扩展名（.md）；对象属性访问（obj.x）；隐藏文件前缀（.env）；当前目录。</td></tr>
+<tr data-term id="t362"><td class="abbr">..</td><td><span class="full">双点</span></td><td class="desc">父目录（cd .. 回上一级）；Git 里两点比较（A..B）；JS 展开运算符（...arr 是三点）。</td></tr>
+<tr data-term id="t363"><td class="abbr">%</td><td><span class="full">百分号</span></td><td class="desc">多义：取模（7%3=1）；printf 格式化占位（%s）；SQL LIKE 通配符；Shell 任务编号（%1）。</td></tr>
+<tr data-term id="t364"><td class="abbr">!</td><td><span class="full">感叹号</span></td><td class="desc">多义：逻辑非；Shell 历史展开（!!）；正则里否定字符集 [^] 的语义；Markdown 图片（![alt](url)）；强调语气。</td></tr>
+<tr data-term id="t365"><td class="abbr">= vs == vs ===</td><td><span class="full">等号三兄弟</span></td><td class="desc">= 赋值；== 宽松相等（会类型转换）；=== 严格相等（值和类型都要一样）。JS 新手三大坑之一。</td></tr>
+<tr data-term id="t366"><td class="abbr">&lt;&gt; vs &gt;&lt;</td><td><span class="full">尖括号组合</span></td><td class="desc">&lt;&gt; 在多数语言是「不等于」（SQL、VB）或空标签；&lt; &gt; 分开是 HTML 标签。别和 &lt;|im_start|&gt; 的管道尖括号搞混。</td></tr>
+<tr data-term id="t367"><td class="abbr">正则 / Regex</td><td><span class="full">Regular Expression</span></td><td class="desc">用符号描述文本模式的迷你语言。\d 数字、\w 单词字符、\s 空白，配上 * + ? ^ $ 就能做复杂查找替换。</td></tr>
+<tr data-term id="t368"><td class="abbr">\d \w \s</td><td><span class="full">正则字符类速记</span></td><td class="desc">\d=数字、\w=字母数字下划线、\s=空白；大写 \D \W \S 是对应取反。写正则时最常用的一组。</td></tr>
+<tr data-term id="t369"><td class="abbr">.+ 与 .*</td><td><span class="full">贪婪匹配</span></td><td class="desc">. 任意字符 + * 零次多或 + 一次多。默认是贪婪的（尽量多匹配），后面加 ? 变懒惰（尽量少）：.*?。</td></tr>
+<tr data-term id="t370"><td class="abbr">[^...]</td><td><span class="full">否定字符集</span></td><td class="desc">正则里方括号内开头加 ^ 表示「排除这些」：[^\d] 匹配非数字。注意和行首 ^ 区分。</td></tr>
+<tr data-term id="t371"><td class="abbr">(?i)</td><td><span class="full">正则标志 / Flag</span></td><td class="desc">内联修饰符：(?i) 忽略大小写、(?m) 多行模式、(?s) 让 . 匹配换行。也常写在正则末尾 /pattern/i。</td></tr>
+<tr data-term id="t372"><td class="abbr">&lt;|im_start|&gt; / &lt;|im_end|&gt;</td><td><span class="full">ChatML 特殊标记</span></td><td class="desc">OpenAI ChatML 的消息起止标记。模型看到 &lt;|im_start|&gt;user 就知道「用户开始说话了」。故意长得丑（&lt;| 组合极少出现在自然文本里）来防止注入攻击。</td></tr>
+<tr data-term id="t373"><td class="abbr">[INST] [/INST]</td><td><span class="full">Mistral 指令标记</span></td><td class="desc">Mistral 系列模型的对话格式，把用户指令包在 [INST] 和 [/INST] 之间。不同模型家族各有自己的「括号方言」。</td></tr>
+<tr data-term id="t374"><td class="abbr">&lt;|start_header_id|&gt;</td><td><span class="full">Llama 3 头标记</span></td><td class="desc">Llama 3 的角色分隔方案：用 &lt;|start_header_id|&gt;user&lt;|end_header_id|&gt; 标注发言者。和 ChatML 是不同流派。</td></tr>
+<tr data-term id="t375"><td class="abbr">&lt;think&gt;</td><td><span class="full">思考标签</span></td><td class="desc">部分推理模型用来包裹内部思考过程的标签。输出里看到 &lt;think&gt;…&lt;/think&gt; 就是模型的思维链，通常不展示给用户。</td></tr>
+<tr data-term id="t376"><td class="abbr">[Round 1]</td><td><span class="full">ChatGLM 回合标记</span></td><td class="desc">ChatGLM 的对话格式，用 [Round n] 标注第几轮，后跟「问：」「答：」。又一种括号方言。</td></tr>
+<tr data-term id="t377"><td class="abbr">/命令</td><td><span class="full">斜杠命令 / Slash Command</span></td><td class="desc">聊天框里 / 开头的指令，如 /reset、/usage、/echo。酒馆里走 STscript，Claude Code 里 /commit 也是同一家族。</td></tr>
+<tr data-term id="t378"><td class="abbr">@提及</td><td><span class="full">At Mention</span></td><td class="desc">在聊天/评论里 @某人让他收到通知；AI 客户端里 @文件 常表示把该文件加入上下文。</td></tr>
+<tr data-term id="t379"><td class="abbr">1d20</td><td><span class="full">骰子表达式</span></td><td class="desc">跑团记法：d=die（骰子），1d20=掷一个 20 面骰，2d6+3=掷两个 6 面骰再加 3。酒馆 {{roll 1d20}} 里直接用。</td></tr>
+<tr data-term id="t380"><td class="abbr">= / == 在提示词里</td><td><span class="full">提示词里的等号</span></td><td class="desc">非代码语境里 = 常当作「定义/是」用（角色=傲娇律师），== 有时强调「严格等于、不许改」。属于社区习惯，非语法。</td></tr>
+<tr data-term id="t381"><td class="abbr">{{}}</td><td><span class="full">双花括号（无空格写法）</span></td><td class="desc">和 {{ }} 是同一个东西。新人常直接搜 {{}}，这里单列一条方便命中。详见「{{ }}」词条。</td></tr>
+</tbody></table></div></details><div class="foot">词条整理自公开术语资料（SillyTavern 官方文档 / 酒馆中文教程站 / 正则与编程语法资料 / ChatML 规范 / Agent Skills 规范 / 社区惯例）与社区常见用法，按新人阅读习惯重排。缩写与符号在不同平台、不同圈子可能含义不同；平台政策与安全规则始终优先于任何「破限」技巧。</div>
 </div>
 <script>
 (function(){
   var rows=[].slice.call(document.querySelectorAll('tr[data-term]'));
-  function norm(s){return s.toLowerCase().replace(/[{}]/g,' ').replace(/\s+/g,' ').trim();}
+  function norm(s){return s.toLowerCase().replace(/\s+/g,' ').trim();}
   function tokens(s){return s.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);}
   var idx=rows.map(function(tr){
     var ab=tr.querySelector('.abbr').textContent.trim();
@@ -500,7 +556,8 @@ tr.hit td{background:var(--flash)!important;animation:flash 1s ease 2}
     var abN=norm(ab),fuN=norm(fu),deN=norm(de);
     return {tr:tr,ab:ab,fu:fu,cat:cat,
       abT:tokens(abN),fuT:tokens(fuN),deT:tokens(deN),
-      abN:abN,fuN:fuN,deN:deN};
+      abN:abN,fuN:fuN,deN:deN,
+      abR:ab.toLowerCase(),fuR:fu.toLowerCase(),deR:de.toLowerCase()};
   });
   function isWord(t){return /^[a-z0-9]+$/.test(t);}
   function scoreTokens(qt,targetTokens,base){
@@ -517,12 +574,24 @@ tr.hit td{background:var(--flash)!important;animation:flash 1s ease 2}
   }
   function scoreItem(qt,it){
     var s=0;
+    // 纯符号查询（:: {{ }} => -> 等）：在原始文本里找，不走分词
+    if(!/^[a-z0-9\u4e00-\u9fff]+$/.test(qt)){
+      if(it.abR.indexOf(qt)>=0)s=Math.max(s,95);
+      if(it.fuR.indexOf(qt)>=0)s=Math.max(s,55);
+      if(it.deR.indexOf(qt)>=0)s=Math.max(s,26);
+      return s;
+    }
     if(isWord(qt)){
       // 主名称整体精确等值 → 最高权重（搜 md 时 md 本尊排第一）
       if(it.abN===qt)s=Math.max(s,140);
       s=Math.max(s,scoreTokens(qt,it.abT,100));
       s=Math.max(s,scoreTokens(qt,it.fuT,55));
       s=Math.max(s,scoreTokens(qt,it.deT,26));
+      // 低权重词内子串兜底：d20 -> 1d20、char -> {{char}} 里的 char
+      if(qt.length>=2){
+        s=Math.max(s,scoreSub(qt,it.abN,18));
+        s=Math.max(s,scoreSub(qt,it.fuN,10));
+      }
     }else{
       s=Math.max(s,scoreSub(qt,it.abN,50));
       s=Math.max(s,scoreSub(qt,it.fuN,35));
